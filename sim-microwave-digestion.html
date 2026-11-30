@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRC Microwave Digestion Simulator | Analytical Lab Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0b101b',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-3{bottom:0.75rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-0{top:0px}.top-3{top:0.75rem}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:0.125rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.min-h-\[390px\]{min-height:390px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-orange-500\/20{border-color:rgb(249 115 22 / 0.2)}.border-orange-500\/30{border-color:rgb(249 115 22 / 0.3)}.border-rose-500\/60{border-color:rgb(244 63 94 / 0.6)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-orange-500\/50{border-color:rgb(249 115 22 / 0.5)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-orange-500\/10{background-color:rgb(249 115 22 / 0.1)}.bg-orange-500\/15{background-color:rgb(249 115 22 / 0.15)}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-950\/95{background-color:rgb(76 5 25 / 0.95)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-925{--tw-bg-opacity:1;background-color:rgb(11 16 27 / var(--tw-bg-opacity, 1))}.bg-slate-925\/90{background-color:rgb(11 16 27 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(7 11 20 / 0.8)}.bg-transparent{background-color:transparent}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(7 11 20 / 0.6)}.bg-slate-950\/90{background-color:rgb(7 11 20 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-rose-200\/85{color:rgb(254 205 211 / 0.85)}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-orange-500\/20{--tw-shadow-color:rgb(249 115 22 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-orange-600\/20{--tw-shadow-color:rgb(234 88 12 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-orange-500\/30 *::selection{background-color:rgb(249 115 22 / 0.3)}.selection\:text-orange-200 *::selection{--tw-text-opacity:1;color:rgb(254 215 170 / var(--tw-text-opacity, 1))}.selection\:bg-orange-500\/30::selection{background-color:rgb(249 115 22 / 0.3)}.selection\:text-orange-200::selection{--tw-text-opacity:1;color:rgb(254 215 170 / var(--tw-text-opacity, 1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-orange-500:hover{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-400:hover{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[470px\]{min-height:470px}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-orange-500/30 selection:text-orange-200">
+
+  <!-- Top Header Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-925/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">SRC Microwave Digestion System</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20">
+              Sample Prep for ICP-OES
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Single Reaction Chamber (SRC) High-Pressure Acid Digestion &amp; Operator Safety Simulator</p>
+        </div>
+      </div>
+
+      <!-- Matrix Method & Animation Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+          <label for="methodSelect" class="text-xs font-medium text-slate-400 whitespace-nowrap">Digestion Method:</label>
+          <select id="methodSelect" class="bg-transparent text-xs sm:text-sm font-medium text-orange-300 focus:outline-none cursor-pointer">
+            <option value="soil" class="bg-slate-900 text-slate-200">Soil / Sediment (EPA 3051A: HNO₃ + HCl)</option>
+            <option value="sludge" class="bg-slate-900 text-slate-200">Wastewater Sludge (High Organic: HNO₃ + H₂O₂)</option>
+            <option value="water" class="bg-slate-900 text-slate-200">Surface / Effluent Water (EPA 3015A: HNO₃)</option>
+            <option value="overload" class="bg-slate-900 text-rose-400">⚠ Fault Mode: Overloaded Organic Sample (&gt;1.0 g)</option>
+          </select>
+        </div>
+
+        <button id="playToggleBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-orange-600 hover:bg-orange-500 text-white transition shadow-lg shadow-orange-600/20 cursor-pointer">
+          <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+          <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"></path></svg>
+          <span id="playBtnText">Live Simulation</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-5">
+
+    <!-- Left Column: Interactive Vessel Animation & 6-Stage Stepper (7/12 cols) -->
+    <div class="xl:col-span-7 flex flex-col gap-4">
+
+      <!-- Live Telemetry Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Chamber Temp</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telTemp" class="font-mono text-sm sm:text-base font-semibold text-orange-400">25 °C</span>
+            <span id="telTempTarget" class="text-[10px] font-mono text-slate-400">Target: 200°C</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Chamber Pressure</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telPressure" class="font-mono text-sm sm:text-base font-semibold text-cyan-400">1 bar</span>
+            <span id="telPressBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400">Ambient</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Magnetron Power</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telPower" class="font-mono text-sm sm:text-base font-semibold text-amber-400">0 W</span>
+            <span class="text-[10px] font-mono text-slate-400">2.45 GHz</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Clamp &amp; Hood Lock</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telLock" class="font-mono text-sm sm:text-base font-semibold text-slate-300">OPEN</span>
+            <span id="telAcidMix" class="text-[10px] font-mono text-emerald-400">HNO₃+HCl</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main SRC Vessel Schematic Canvas -->
+      <div class="relative bg-slate-925 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex-1 min-h-[390px] sm:min-h-[470px]">
+        <canvas id="srcCanvas" width="654" height="470"></canvas>
+
+        <!-- Canvas Top-Left Status Pill -->
+        <div class="absolute top-3 left-3 pointer-events-none flex items-center gap-2 bg-slate-950/80 backdrop-blur-sm border border-slate-800/80 px-3 py-1.5 rounded-lg text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+          <span id="canvasCaption">Stage 1: Filling PTFE liner with water + acid base load inside chamber</span>
+        </div>
+
+        <!-- Fault Alert Banner (Visible in Overload Fault Mode) -->
+        <div id="faultBanner" class="hidden absolute bottom-3 left-3 right-3 bg-rose-950/95 border border-rose-500/60 backdrop-blur-md rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🚨</span>
+            <div>
+              <div class="text-xs font-bold text-rose-300">EXOTHERMIC OVERPRESSURE SPIKE (&gt;145 BAR) — SAFETY RELIEF VENT TRIGGERED!</div>
+              <div class="text-[11px] text-rose-200/85">1.2 g high-organic sludge oxidized violently with HNO₃. Overpressure valve vented acid vapors; digestion aborted with turbid residue.</div>
+            </div>
+          </div>
+          <button id="fixFaultBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold text-xs transition cursor-pointer">
+            Reduce Mass (0.3 g)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Stage Interactive Workflow Stepper -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Digestion Workflow (Click Any Stage to Inspect)</span>
+          <div class="flex items-center gap-1.5">
+            <button id="prevStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">← Prev</button>
+            <button id="nextStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">Next →</button>
+          </div>
+        </div>
+        <div id="stageButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-orange-500/15 border-orange-500/50 text-orange-300 shadow-sm">
+          <span class="truncate">1. Base Load</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">2. Weighing</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">3. Acid Dosing</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">4. N₂ Pre-Press</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">5. Digestion</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">6. Cool &amp; Dilute</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Operator Manual & Real-Time Ramp Graph (5/12 cols) -->
+    <div class="xl:col-span-5 flex flex-col gap-4">
+
+      <!-- Stage Principle & Operator SOP Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="stageBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30">STAGE 01 / 06</span>
+            <span id="stageSubtitle" class="text-xs font-medium text-slate-400">Thermal Coupling &amp; Vessel Protection</span>
+          </div>
+          <h2 id="stageTitle" class="text-lg sm:text-xl font-bold text-white mt-1.5">PTFE Liner &amp; Base Load Setup</h2>
+        </div>
+
+        <!-- Tabs: Chemical/Physical Principle vs Operator SOP -->
+        <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800/80">
+          <button id="tabPhysics" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-orange-300 shadow transition cursor-pointer">
+            ⚗️ Chemistry &amp; Physics
+          </button>
+          <button id="tabOperator" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            🧤 Operator SOP &amp; Safety
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tabContentPhysics" class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <p>Before loading sample vials, a disposable/clean <strong class="text-white">PTFE-TFM liner</strong> is placed inside the stainless-steel reaction chamber and filled with ~120–150 mL of <strong class="text-cyan-300">base load solution</strong> (ultrapure water + a few mL of H₂SO₄ or HNO₃).</p>
+          <p>Polar water and acid ions strongly absorb <strong class="text-orange-300">2.45 GHz microwave radiation</strong> via dipole rotation and ionic conduction, acting as a uniform thermal bath around all vials.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-orange-400 font-semibold">Why Base Load Matters:</span> Even if vials contain tiny sample volumes (e.g., 1–2 mL), the base load guarantees consistent microwave absorption and prevents localized overheating or dry-vessel arcing.
+          </div>
+        </div>
+
+        <div id="tabContentOperator" class="hidden space-y-2.5 text-sm text-slate-300">
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Inspect PTFE Liner &amp; Seal O-Ring</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Check the PTFE liner lip and chamber O-ring for cracks, deformation, or acid residue that could compromise the 199-bar pressure seal.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Verify Chiller Water Circulation</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Ensure external recirculating chiller is running (~18–20 °C) to cool the magnetron and vessel jacket during post-digestion cooldown.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Measure Exact Base Load Volume</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Dispense the exact base load volume specified by the SOP so the chamber headspace volume remains consistent.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Real-Time Temperature & Pressure Ramp Program Chart -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex-1 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Temperature &amp; Pressure Ramp Program</span>
+              <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+            </h3>
+            <p class="text-xs text-slate-400">Pre-pressurization → Microwave ramp → Hold → Automated cooling</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-mono">
+            <span class="flex items-center gap-1 text-orange-400"><span class="w-2.5 h-0.5 bg-orange-400 inline-block"></span>Temp (°C)</span>
+            <span class="flex items-center gap-1 text-cyan-400"><span class="w-2.5 h-0.5 bg-cyan-400 inline-block"></span>Press (bar)</span>
+          </div>
+        </div>
+
+        <!-- Ramp Curve Canvas -->
+        <div class="h-40 w-full bg-slate-950 border border-slate-800/90 rounded-xl overflow-hidden relative">
+          <canvas id="rampCanvas" width="612" height="160"></canvas>
+        </div>
+
+        <!-- Method Recipe Summary Box -->
+        <div id="methodSummaryBox" class="grid grid-cols-3 gap-2 pt-1">
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Sample Mass</div>
+          <div class="text-xs font-mono font-semibold text-white mt-0.5">0.25 g Soil</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Acid Reagents</div>
+          <div class="text-xs font-mono font-semibold text-amber-300 mt-0.5">6 mL HNO₃ + 2 mL HCl</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Final Dilution</div>
+          <div class="text-xs font-mono font-semibold text-emerald-400 mt-0.5">50 mL Milli-Q</div>
+        </div>
+      </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Single Reaction Chamber (SRC) Microwave Digestion Simulator
+     * Models all 6 operational steps from sample preparation to ICP-OES dilution:
+     * 1. PTFE Liner & Base Load Setup
+     * 2. Analytical Weighing & Rack Loading (including Method Blank)
+     * 3. Concentrated Acid Dosing in Fume Hood
+     * 4. Mechanical Clamping & Inert N2 Pre-Pressurization (35–40 bar)
+     * 5. Microwave Heating & High-Pressure Matrix Digestion
+     * 6. Automated Cooling, Venting & Volumetric Dilution
+     */
+
+    const STAGES = [
+      {
+        id: 0,
+        shortName: "1. Base Load",
+        badge: "STAGE 01 / 06",
+        subtitle: "Thermal Coupling & Vessel Protection",
+        title: "PTFE Liner & Base Load Setup",
+        temp: 25,
+        pressure: 1,
+        power: 0,
+        lockStatus: "OPEN",
+        rampProgress: 0.0,
+        caption: "Stage 1: Filling PTFE liner with water + acid base load inside chamber",
+        physics: `
+          <p>Before loading sample vials, a disposable/clean <strong class="text-white">PTFE-TFM liner</strong> is placed inside the stainless-steel reaction chamber and filled with ~120–150 mL of <strong class="text-cyan-300">base load solution</strong> (ultrapure water + a few mL of H₂SO₄ or HNO₃).</p>
+          <p>Polar water and acid ions strongly absorb <strong class="text-orange-300">2.45 GHz microwave radiation</strong> via dipole rotation and ionic conduction, acting as a uniform thermal bath around all vials.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-orange-400 font-semibold">Why Base Load Matters:</span> Even if vials contain tiny sample volumes (e.g., 1–2 mL), the base load guarantees consistent microwave absorption and prevents localized overheating or dry-vessel arcing.
+          </div>
+        `,
+        operator: [
+          { title: "Inspect PTFE Liner & Seal O-Ring", desc: "Check the PTFE liner lip and chamber O-ring for cracks, deformation, or acid residue that could compromise the 199-bar pressure seal." },
+          { title: "Verify Chiller Water Circulation", desc: "Ensure external recirculating chiller is running (~18–20 °C) to cool the magnetron and vessel jacket during post-digestion cooldown." },
+          { title: "Measure Exact Base Load Volume", desc: "Dispense the exact base load volume specified by the SOP so the chamber headspace volume remains consistent." }
+        ]
+      },
+      {
+        id: 1,
+        shortName: "2. Weighing",
+        badge: "STAGE 02 / 06",
+        subtitle: "Gravimetric Accuracy & QC Controls",
+        title: "Sample Weighing & Rack Loading",
+        temp: 25,
+        pressure: 1,
+        power: 0,
+        lockStatus: "OPEN",
+        rampProgress: 0.05,
+        caption: "Stage 2: Weighing samples on 0.1 mg analytical balance + Method Blank",
+        physics: `
+          <p>Dried, homogenized solid samples (soil, sediment, sludge) are weighed directly into clean <strong class="text-white">quartz or glass vials</strong> on a 4-decimal analytical balance (0.0001 g readability).</p>
+          <p>Because all vials share a <strong class="text-cyan-300">Single Reaction Chamber (SRC)</strong> at identical temperature and pressure, different matrices (e.g., 0.25 g soil + 0.30 g sludge + 5 mL wastewater) can be digested in the <strong class="text-emerald-300">same batch</strong>.</p>
+          <p>Every batch must include a <strong class="text-amber-300">Method Blank</strong> (acids only) and a Certified Reference Material (CRM) or Matrix Spike for QA/QC.</p>
+        `,
+        operator: [
+          { title: "Respect Organic Sample Mass Limits", desc: "Limit high-organic samples (sludge, biomass, oils) to 0.2–0.5 g max! Excess organic carbon generates huge CO₂/NOₓ gas volumes and rapid exothermic spikes." },
+          { title: "Avoid Static & Wall Adhesion", desc: "Use an anti-static gun/ionizer and ensure sample powder drops cleanly to the bottom of the vial—powder stuck on upper walls can char." },
+          { title: "Include Mandatory Method Blank", desc: "Dedicate Vial #1 in every rack to an acid-only blank to detect trace metal impurities from vials, acids, or Milli-Q water." }
+        ]
+      },
+      {
+        id: 2,
+        shortName: "3. Acid Dosing",
+        badge: "STAGE 03 / 06",
+        subtitle: "Oxidative & Mineral Matrix Dissolution",
+        title: "Concentrated Acid Addition in Fume Hood",
+        temp: 28,
+        pressure: 1,
+        power: 0,
+        lockStatus: "HOOD",
+        rampProgress: 0.1,
+        caption: "Stage 3: Dispensing concentrated acids in fume hood & placing loose PTFE caps",
+        physics: `
+          <p>Inside a chemical <strong class="text-white">fume hood</strong>, trace-metal-grade concentrated acids are added to oxidize organic matter and dissolve mineral lattices:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+            <li><strong class="text-amber-300">HNO₃ (Nitric Acid):</strong> Primary oxidizing agent; converts metals into soluble nitrate salts.</li>
+            <li><strong class="text-cyan-300">HCl (Hydrochloric Acid):</strong> Forms aqua regia (3:1 HCl:HNO₃) to stabilize Ag, Sb, Fe, and noble/transition metals via chloro-complexes.</li>
+            <li><strong class="text-emerald-300">H₂O₂ (Hydrogen Peroxide):</strong> Boosts oxidation of stubborn organic carbon in wastewater sludge.</li>
+          </ul>
+          <p class="text-xs text-slate-400">Vials are topped with <strong class="text-white">loose-fitting PTFE caps</strong> (not torque-sealed) to allow pressure equalization with the chamber.</p>
+        `,
+        operator: [
+          { title: "Full Acid PPE & Fume Hood Sash", desc: "Wear acid-resistant nitrile/neoprene gloves, lab coat, and splash goggles; keep fume hood sash at safe working height." },
+          { title: "Pre-React Vigorous Samples", desc: "For carbonate-rich soils or reactive sludge, wait 10–15 minutes after adding HNO₃/H₂O₂ before sealing so initial CO₂/NOₓ foaming subsides." },
+          { title: "Use Trace-Metal-Grade Acids Only", desc: "Never use commercial/LR-grade acids for ICP-OES prep—high background Pb, Fe, and Zn will ruin low-ppb detection limits." }
+        ]
+      },
+      {
+        id: 3,
+        shortName: "4. N₂ Pre-Press",
+        badge: "STAGE 04 / 06",
+        subtitle: "Boiling Point Elevation & Seal Verification",
+        title: "Chamber Sealing & N₂ Pre-Pressurization",
+        temp: 30,
+        pressure: 40,
+        power: 0,
+        lockStatus: "LOCKED",
+        rampProgress: 0.22,
+        caption: "Stage 4: Heavy-duty clamps locked; Nitrogen pre-pressurizing chamber to 40 bar",
+        physics: `
+          <p>The sample rack is lowered into the base load, the safety shield closes, and heavy-duty <strong class="text-white">mechanical clamps</strong> lock the pressure vessel.</p>
+          <p>Before microwaves turn on, the system injects <strong class="text-cyan-300">inert Nitrogen (N₂) gas up to ~35–40 bar</strong>.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-cyan-400 font-semibold">Why Pre-Pressurize with N₂?</span>
+            <br/>1. <strong>Prevents Acid Boiling:</strong> High external pressure keeps HNO₃/HCl in the liquid phase even at 200–240 °C.
+            <br/>2. <strong>Zero Cross-Contamination:</strong> Positive downward pressure on the loose PTFE vial caps prevents sample aerosol from escaping between vials.
+          </div>
+        `,
+        operator: [
+          { title: "Verify N₂ Cylinder Pressure", desc: "Ensure Nitrogen supply regulator is set to ~45–50 bar (650–725 psi) so the system can reach its 40-bar pre-load setpoint." },
+          { title: "Confirm Leak-Test Hold", desc: "Watch the pre-pressurization leak check on the controller—if pressure drops >1 bar/min, abort and clean the chamber sealing ring." }
+        ]
+      },
+      {
+        id: 4,
+        shortName: "5. Digestion",
+        badge: "STAGE 05 / 06",
+        subtitle: "High-Temperature Microwave Oxidation",
+        title: "Microwave Heating & Digestion Ramp",
+        temp: 210,
+        pressure: 95,
+        power: 1450,
+        lockStatus: "LOCKED",
+        rampProgress: 0.65,
+        caption: "Stage 5: Microwave ramp to 210°C & 95 bar — oxidizing matrix into clear metal ions",
+        physics: `
+          <p>The <strong class="text-orange-400">1500 W magnetron</strong> ramps chamber temperature from ambient to <strong class="text-white">200–240 °C</strong> over 10–15 minutes, followed by a 10–15 minute hold.</p>
+          <p>As organic matter oxidizes (<span class="font-mono text-xs text-amber-300">C<sub>org</sub> + HNO₃ → CO₂↑ + NOₓ↑ + H₂O</span>), gaseous byproducts raise total chamber pressure to <strong class="text-cyan-300">80–120 bar</strong>.</p>
+          <p>At 210 °C under high pressure, nitric/hydrochloric acids have vastly accelerated redox kinetics, releasing trace metals (<span class="font-mono text-xs">Pb²⁺, Cd²⁺, Cr³⁺, Fe³⁺, Cu²⁺, Zn²⁺</span>) completely into solution.</p>
+        `,
+        operator: [
+          { title: "Monitor dP/dt Pressure Rate", desc: "Watch the real-time Temperature/Pressure curve. A sudden vertical spike in pressure indicates rapid exothermic organic oxidation." },
+          { title: "Never Override Safety Interlocks", desc: "The safety shield and mechanical clamps remain locked electronically and pneumatically until both temperature and pressure drop to safe thresholds." }
+        ]
+      },
+      {
+        id: 5,
+        shortName: "6. Cool & Dilute",
+        badge: "STAGE 06 / 06",
+        subtitle: "Depressurization & ICP-OES Sample Prep",
+        title: "Automated Cooling, Venting & Dilution",
+        temp: 42,
+        pressure: 1,
+        power: 0,
+        lockStatus: "VENTED",
+        rampProgress: 1.0,
+        caption: "Stage 6: Cooled <50°C, vented to exhaust scrubber, diluted to 25/50 mL for ICP-OES",
+        physics: `
+          <p>After the hold phase ends, microwaves switch off and the water-cooled jacket rapidly cools the chamber below <strong class="text-emerald-300">50–60 °C</strong>.</p>
+          <p>A proportional exhaust valve slowly vents <strong class="text-indigo-300">NOₓ/acid vapors</strong> through an acid scrubber until internal pressure reaches <strong class="text-white">1 bar (atmospheric)</strong>.</p>
+          <p>In the fume hood, the clear, colorless digestate is quantitatively transferred into a <strong class="text-cyan-300">Class-A volumetric flask (25 or 50 mL)</strong> and made up to mark with Milli-Q water (yielding ~2–5% acid matrix ideal for ICP-OES nebulization).</p>
+        `,
+        operator: [
+          { title: "Open Vials Only Inside Fume Hood", desc: "Even after venting, residual brown NO₂ fumes remain inside the vials—always transfer the rack directly to a running fume hood." },
+          { title: "Inspect Digestate Clarity", desc: "A successful digestion yields a clear, particle-free solution. If white silica turbidity remains (from soil), filter through a 0.45 µm PTFE syringe filter before ICP-OES." },
+          { title: "Match Calibration Acid Matrix", desc: "Ensure final acid concentration (~2–5% HNO₃) matches your ICP-OES calibration standards to avoid viscosity/nebulization drift." }
+        ]
+      }
+    ];
+
+    const METHODS = {
+      soil: {
+        name: "Soil / Sediment (EPA 3051A)",
+        acidMix: "HNO₃+HCl",
+        sampleMass: "0.25 g Soil",
+        reagents: "6 mL HNO₃ + 2 mL HCl",
+        targetTemp: 200,
+        peakPress: 88,
+        holdTime: "15 min @ 200°C",
+        finalDilution: "50 mL Milli-Q",
+        vialLiquidStart: "#78350f", // dark brown soil suspension
+        vialLiquidEnd: "#fef08a",   // pale clear yellow (Fe3+ in HCl)
+        isOverload: false
+      },
+      sludge: {
+        name: "Wastewater Sludge (High Organic)",
+        acidMix: "HNO₃+H₂O₂",
+        sampleMass: "0.30 g Sludge",
+        reagents: "6 mL HNO₃ + 2 mL H₂O₂",
+        targetTemp: 210,
+        peakPress: 105,
+        holdTime: "15 min @ 210°C",
+        finalDilution: "50 mL Milli-Q",
+        vialLiquidStart: "#3f2e21", // dark organic sludge
+        vialLiquidEnd: "#e0f2fe",   // crystal clear colorless
+        isOverload: false
+      },
+      water: {
+        name: "Surface Water (EPA 3015A)",
+        acidMix: "HNO₃ Only",
+        sampleMass: "10.0 mL Water",
+        reagents: "2 mL Conc. HNO₃",
+        targetTemp: 175,
+        peakPress: 62,
+        holdTime: "10 min @ 175°C",
+        finalDilution: "25 mL Milli-Q",
+        vialLiquidStart: "#67e8f9",
+        vialLiquidEnd: "#ecfeff",
+        isOverload: false
+      },
+      overload: {
+        name: "Fault: Overloaded Organic (1.2 g)",
+        acidMix: "OVERLOAD!",
+        sampleMass: "1.20 g Sludge!",
+        reagents: "6 mL HNO₃ + 2 mL H₂O₂",
+        targetTemp: 235,
+        peakPress: 148,
+        holdTime: "ABORTED (VENTED)",
+        finalDilution: "Turbid / Unusable",
+        vialLiquidStart: "#451a03",
+        vialLiquidEnd: "#9a3412",   // dark brown incomplete digestate
+        isOverload: true
+      }
+    };
+
+    // --- State ---
+    const state = {
+      activeStage: 0,
+      isPlaying: true,
+      activeTab: 'physics',
+      methodKey: 'soil',
+      time: 0,
+      bubbles: [],
+      mwPhase: 0
+    };
+
+    // --- DOM References ---
+    const srcCanvas = document.getElementById('srcCanvas');
+    const ctx = srcCanvas.getContext('2d');
+    const rampCanvas = document.getElementById('rampCanvas');
+    const rCtx = rampCanvas.getContext('2d');
+
+    const methodSelect = document.getElementById('methodSelect');
+    const playToggleBtn = document.getElementById('playToggleBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playBtnText = document.getElementById('playBtnText');
+    const stageButtonsContainer = document.getElementById('stageButtons');
+    const prevStageBtn = document.getElementById('prevStageBtn');
+    const nextStageBtn = document.getElementById('nextStageBtn');
+    const faultBanner = document.getElementById('faultBanner');
+    const fixFaultBtn = document.getElementById('fixFaultBtn');
+
+    const tabPhysics = document.getElementById('tabPhysics');
+    const tabOperator = document.getElementById('tabOperator');
+    const tabContentPhysics = document.getElementById('tabContentPhysics');
+    const tabContentOperator = document.getElementById('tabContentOperator');
+
+    // --- Render Stage Stepper Buttons ---
+    function renderStageButtons() {
+      stageButtonsContainer.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const isActive = state.activeStage === idx;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer ${
+          isActive
+            ? 'bg-orange-500/15 border-orange-500/50 text-orange-300 shadow-sm'
+            : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${st.shortName}</span>
+          <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-orange-400' : 'bg-slate-700'}"></span>
+        `;
+        btn.addEventListener('click', () => selectStage(idx));
+        stageButtonsContainer.appendChild(btn);
+      });
+    }
+
+    // --- Select Stage & Update UI ---
+    function selectStage(idx) {
+      state.activeStage = (idx + STAGES.length) % STAGES.length;
+      const stage = STAGES[state.activeStage];
+
+      document.getElementById('stageBadge').textContent = stage.badge;
+      document.getElementById('stageSubtitle').textContent = stage.subtitle;
+      document.getElementById('stageTitle').textContent = stage.title;
+      document.getElementById('canvasCaption').textContent = stage.caption;
+      tabContentPhysics.innerHTML = stage.physics;
+
+      tabContentOperator.innerHTML = stage.operator.map(item => `
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">${item.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      updateTelemetry();
+      renderStageButtons();
+    }
+
+    // --- Update Telemetry & Method Summary ---
+    function updateTelemetry() {
+      const stage = STAGES[state.activeStage];
+      const method = METHODS[state.methodKey];
+
+      let displayTemp = stage.temp;
+      let displayPress = stage.pressure;
+      let displayPower = stage.power;
+
+      if (state.activeStage === 4) {
+        displayTemp = method.targetTemp;
+        displayPress = method.peakPress;
+      }
+
+      document.getElementById('telTemp').textContent = `${displayTemp} °C`;
+      document.getElementById('telTempTarget').textContent = `Target: ${method.targetTemp}°C`;
+      document.getElementById('telPressure').textContent = `${displayPress} bar`;
+      document.getElementById('telPower').textContent = `${displayPower} W`;
+      document.getElementById('telLock').textContent = stage.lockStatus;
+      document.getElementById('telAcidMix').textContent = method.acidMix;
+
+      const pressBadge = document.getElementById('telPressBadge');
+      const pressEl = document.getElementById('telPressure');
+      if (method.isOverload && state.activeStage >= 4) {
+        pressEl.className = 'font-mono text-sm sm:text-base font-semibold text-rose-400';
+        pressBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold';
+        pressBadge.textContent = 'VENTED!';
+        faultBanner.classList.remove('hidden');
+      } else {
+        pressEl.className = 'font-mono text-sm sm:text-base font-semibold text-cyan-400';
+        pressBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400';
+        pressBadge.textContent = displayPress > 1 ? 'Pressurized' : 'Ambient';
+        if (!method.isOverload) {
+          faultBanner.classList.add('hidden');
+        } else {
+          faultBanner.classList.remove('hidden');
+        }
+      }
+
+      // Method Recipe Summary Cards
+      document.getElementById('methodSummaryBox').innerHTML = `
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Sample Mass</div>
+          <div class="text-xs font-mono font-semibold ${method.isOverload ? 'text-rose-400' : 'text-white'} mt-0.5">${method.sampleMass}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Acid Reagents</div>
+          <div class="text-xs font-mono font-semibold text-amber-300 mt-0.5">${method.reagents}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+          <div class="text-[10px] uppercase text-slate-400">Final Dilution</div>
+          <div class="text-xs font-mono font-semibold ${method.isOverload ? 'text-rose-400' : 'text-emerald-400'} mt-0.5">${method.finalDilution}</div>
+        </div>
+      `;
+    }
+
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      if (tabName === 'physics') {
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-orange-300 shadow transition cursor-pointer';
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentPhysics.classList.remove('hidden');
+        tabContentOperator.classList.add('hidden');
+      } else {
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 shadow transition cursor-pointer';
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentOperator.classList.remove('hidden');
+        tabContentPhysics.classList.add('hidden');
+      }
+    }
+
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+      const srcRect = srcCanvas.parentElement.getBoundingClientRect();
+      srcCanvas.width = srcRect.width * dpr;
+      srcCanvas.height = srcRect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const rampRect = rampCanvas.parentElement.getBoundingClientRect();
+      rampCanvas.width = rampRect.width * dpr;
+      rampCanvas.height = rampRect.height * dpr;
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    // --- Main SRC Chamber & Workflow Canvas Renderer ---
+    function renderSRCScene(dt) {
+      const w = srcCanvas.clientWidth;
+      const h = srcCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      if (state.isPlaying) {
+        state.time += dt;
+        state.mwPhase += dt * 7;
+      }
+
+      const method = METHODS[state.methodKey];
+      const st = state.activeStage;
+
+      // Clear background with subtle lab grid
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Center SRC Pressure Vessel Geometry
+      const cx = w * 0.5;
+      const cy = h * 0.53;
+      const vesselW = Math.min(260, w * 0.44);
+      const vesselH = Math.min(235, h * 0.54);
+      const vLeft = cx - vesselW / 2;
+      const vTop = cy - vesselH / 2 + 12;
+
+      // =========================================================
+      // Left Auxiliary Module: Analytical Balance (Stage 1) or Fume Hood Acid Dosing (Stage 2)
+      // =========================================================
+      const leftPanelX = Math.max(20, vLeft * 0.14);
+      const leftPanelW = Math.min(145, vLeft - leftPanelX - 18);
+
+      if (leftPanelW > 75) {
+        // Analytical Balance Box
+        const balY = vTop + 15;
+        ctx.fillStyle = st === 1 ? 'rgba(249, 115, 22, 0.08)' : 'rgba(15, 23, 42, 0.65)';
+        ctx.strokeStyle = st === 1 ? '#f97316' : '#334155';
+        ctx.lineWidth = st === 1 ? 2 : 1;
+        drawRoundRect(ctx, leftPanelX, balY, leftPanelW, 86, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px Inter';
+        ctx.textAlign = 'center';
+        ctx.fillText('ANALYTICAL BALANCE', leftPanelX + leftPanelW / 2, balY + 16);
+
+        // Digital readout screen
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(leftPanelX + 12, balY + 26, leftPanelW - 24, 24);
+        ctx.fillStyle = method.isOverload ? '#fb7185' : '#34d399';
+        ctx.font = 'bold 11px JetBrains Mono';
+        const weightStr = method.isOverload ? '1.2041 g!' : (state.methodKey === 'water' ? '10.00 mL' : '0.2504 g');
+        ctx.fillText(weightStr, leftPanelX + leftPanelW / 2, balY + 42);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '500 9px Inter';
+        ctx.fillText('0.1 mg readability', leftPanelX + leftPanelW / 2, balY + 68);
+
+        // Fume Hood Acid Dosing Station Box (below balance)
+        const hoodY = balY + 102;
+        ctx.fillStyle = st === 2 ? 'rgba(251, 191, 36, 0.08)' : 'rgba(15, 23, 42, 0.65)';
+        ctx.strokeStyle = st === 2 ? '#fbbf24' : '#334155';
+        ctx.lineWidth = st === 2 ? 2 : 1;
+        drawRoundRect(ctx, leftPanelX, hoodY, leftPanelW, 92, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('FUME HOOD DOSING', leftPanelX + leftPanelW / 2, hoodY + 16);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 10px JetBrains Mono';
+        ctx.fillText(method.reagents, leftPanelX + leftPanelW / 2, hoodY + 38);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 9px Inter';
+        ctx.fillText('PPE + Exhaust Sash On', leftPanelX + leftPanelW / 2, hoodY + 56);
+        ctx.fillText('Loose PTFE Vial Caps', leftPanelX + leftPanelW / 2, hoodY + 72);
+      }
+
+      // =========================================================
+      // Right Auxiliary Module: Magnetron Generator (Stage 4) & Volumetric Dilution (Stage 5)
+      // =========================================================
+      const rightPanelX = vLeft + vesselW + 18;
+      const rightPanelW = Math.min(145, w - rightPanelX - 20);
+
+      if (rightPanelW > 75) {
+        // Magnetron RF/MW Source
+        const magY = vTop + 15;
+        ctx.fillStyle = st === 4 ? 'rgba(249, 115, 22, 0.12)' : 'rgba(15, 23, 42, 0.65)';
+        ctx.strokeStyle = st === 4 ? '#f97316' : '#334155';
+        ctx.lineWidth = st === 4 ? 2 : 1;
+        drawRoundRect(ctx, rightPanelX, magY, rightPanelW, 86, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fb923c';
+        ctx.font = '600 10px Inter';
+        ctx.textAlign = 'center';
+        ctx.fillText('MAGNETRON (2.45 GHz)', rightPanelX + rightPanelW / 2, magY + 16);
+
+        ctx.fillStyle = st === 4 ? '#ffffff' : '#64748b';
+        ctx.font = 'bold 12px JetBrains Mono';
+        ctx.fillText(st === 4 ? '1450 W ACTIVE' : 'STANDBY (0 W)', rightPanelX + rightPanelW / 2, magY + 42);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 9px Inter';
+        ctx.fillText('Waveguide → Cavity', rightPanelX + rightPanelW / 2, magY + 66);
+
+        // Volumetric Flask Dilution Station (Stage 5)
+        const dilY = magY + 102;
+        ctx.fillStyle = st === 5 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(15, 23, 42, 0.65)';
+        ctx.strokeStyle = st === 5 ? '#10b981' : '#334155';
+        ctx.lineWidth = st === 5 ? 2 : 1;
+        drawRoundRect(ctx, rightPanelX, dilY, rightPanelW, 92, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('ICP-OES DILUTION', rightPanelX + rightPanelW / 2, dilY + 16);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 10px JetBrains Mono';
+        ctx.fillText(method.finalDilution, rightPanelX + rightPanelW / 2, dilY + 38);
+
+        ctx.fillStyle = method.isOverload ? '#fb7185' : '#94a3b8';
+        ctx.font = '500 9px Inter';
+        ctx.fillText(method.isOverload ? '⚠ Turbid: Needs Re-Run' : 'Clear Soln (~2-5% Acid)', rightPanelX + rightPanelW / 2, dilY + 56);
+        ctx.fillText('Ready for Nebulizer', rightPanelX + rightPanelW / 2, dilY + 72);
+      }
+
+      // =========================================================
+      // CENTER: Single Reaction Chamber (SRC) Stainless Steel Vessel
+      // =========================================================
+      // Outer Stainless Steel Pressure Shell
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = (method.isOverload && st >= 4) ? '#f43f5e' : (st >= 3 && st <= 4 ? '#f97316' : '#64748b');
+      ctx.lineWidth = 4;
+      drawRoundRect(ctx, vLeft, vTop, vesselW, vesselH, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner PTFE-TFM Liner Wall
+      const linerPad = 10;
+      ctx.fillStyle = '#090d16';
+      ctx.strokeStyle = st === 0 ? '#38bdf8' : '#cbd5e1';
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, vLeft + linerPad, vTop + linerPad, vesselW - linerPad * 2, vesselH - linerPad * 2, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // Base Load Liquid at bottom of PTFE liner
+      const baseLoadH = 44;
+      const baseLoadTop = vTop + vesselH - linerPad - baseLoadH;
+      const isHot = st === 4;
+      const baseGrad = ctx.createLinearGradient(0, baseLoadTop, 0, baseLoadTop + baseLoadH);
+      if (isHot) {
+        baseGrad.addColorStop(0, 'rgba(249, 115, 22, 0.55)');
+        baseGrad.addColorStop(1, 'rgba(220, 38, 38, 0.75)');
+      } else {
+        baseGrad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+        baseGrad.addColorStop(1, 'rgba(2, 132, 199, 0.55)');
+      }
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(vLeft + linerPad + 2, baseLoadTop, vesselW - linerPad * 2 - 4, baseLoadH - 2);
+
+      ctx.fillStyle = isHot ? '#fed7aa' : '#7dd3fc';
+      ctx.font = '600 9px JetBrains Mono';
+      ctx.textAlign = 'center';
+      ctx.fillText(isHot ? 'HEATED BASE LOAD (~210°C)' : 'WATER + ACID BASE LOAD', cx, baseLoadTop + baseLoadH - 8);
+
+      // Top Vessel Lid & Mechanical Clamps
+      const lidOffset = (st <= 2) ? -22 : 0; // Lid raised during prep stages 1-3, closed in stages 4-6
+      const lidY = vTop - 8 + lidOffset;
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, vLeft - 6, lidY, vesselW + 12, 16, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Heavy-Duty Mechanical Locking Clamps (Stages 4, 5, 6)
+      if (st >= 3) {
+        ctx.fillStyle = (method.isOverload && st >= 4) ? '#f43f5e' : '#f59e0b';
+        // Left clamp
+        drawRoundRect(ctx, vLeft - 14, vTop - 12, 14, 30, 4);
+        ctx.fill();
+        // Right clamp
+        drawRoundRect(ctx, vLeft + vesselW, vTop - 12, 14, 30, 4);
+        ctx.fill();
+      }
+
+      // =========================================================
+      // Gas Inlet (N2 Pre-Pressurization) & Exhaust Vent Valve (Top)
+      // =========================================================
+      // N2 Gas Inlet Pipe (Left top)
+      const n2X = cx - 45;
+      ctx.strokeStyle = st === 3 ? '#22d3ee' : '#475569';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(n2X, lidY - 26);
+      ctx.lineTo(n2X, lidY);
+      ctx.stroke();
+      ctx.fillStyle = st === 3 ? '#22d3ee' : '#94a3b8';
+      ctx.font = 'bold 10px JetBrains Mono';
+      ctx.fillText('N₂ (40 bar)', n2X - 10, lidY - 31);
+
+      // Animated N2 pressure arrows pushing down inside chamber in Stage 4
+      if (st === 3) {
+        const pulseY = (state.time * 40) % 24;
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.7)';
+        ctx.lineWidth = 2;
+        for (let ax = vLeft + 35; ax <= vLeft + vesselW - 35; ax += 45) {
+          ctx.beginPath();
+          ctx.moveTo(ax, vTop + 18 + pulseY);
+          ctx.lineTo(ax, vTop + 32 + pulseY);
+          ctx.lineTo(ax - 4, vTop + 27 + pulseY);
+          ctx.moveTo(ax, vTop + 32 + pulseY);
+          ctx.lineTo(ax + 4, vTop + 27 + pulseY);
+          ctx.stroke();
+        }
+      }
+
+      // Exhaust / Safety Relief Vent Pipe (Right top)
+      const ventX = cx + 45;
+      const isVenting = (st === 5) || (method.isOverload && st === 4);
+      ctx.strokeStyle = isVenting ? '#f43f5e' : '#475569';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ventX, lidY);
+      ctx.lineTo(ventX, lidY - 26);
+      ctx.stroke();
+      ctx.fillStyle = isVenting ? '#fb7185' : '#94a3b8';
+      ctx.fillText(method.isOverload && st === 4 ? 'RELIEF VENT!' : 'Exhaust Vent', ventX + 14, lidY - 31);
+
+      // Animated Venting Gas Plume
+      if (isVenting && state.isPlaying) {
+        for (let p = 0; p < 4; p++) {
+          const offset = ((state.time * 35 + p * 9) % 32);
+          ctx.fillStyle = method.isOverload ? `rgba(244, 63, 94, ${1 - offset / 32})` : `rgba(129, 140, 248, ${1 - offset / 32})`;
+          ctx.beginPath();
+          ctx.arc(ventX + Math.sin(state.time * 6 + p) * 4, lidY - 28 - offset, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // =========================================================
+      // Sample Rack & 4 Quartz/Glass Vials Suspended in Chamber (Stages 2–6)
+      // =========================================================
+      if (st >= 1) {
+        const rackYOffset = (st <= 2) ? -18 : 8;
+        const vialW = 24;
+        const vialH = 84;
+        const vialTop = vTop + 34 + rackYOffset;
+        const vialLabels = ['BLK', 'S-1', 'S-2', 'CRM'];
+
+        // Rack hanger bar
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, lidY + 16);
+        ctx.lineTo(cx, vialTop + 12);
+        ctx.moveTo(cx - 72, vialTop + 12);
+        ctx.lineTo(cx + 72, vialTop + 12);
+        ctx.stroke();
+
+        for (let i = 0; i < 4; i++) {
+          const vx = cx - 63 + i * 42;
+          const isBlank = i === 0;
+
+          // Vial glass body
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.strokeStyle = isBlank ? '#38bdf8' : '#cbd5e1';
+          ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, vx - vialW / 2, vialTop, vialW, vialH, 5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Liquid inside vial (color transitions from turbid brown to clear digested solution!)
+          const liqH = 38;
+          const liqTop = vialTop + vialH - liqH - 2;
+          let liqColor = isBlank ? '#38bdf888' : method.vialLiquidStart;
+          if (!isBlank && st >= 4) {
+            liqColor = method.vialLiquidEnd;
+          }
+
+          ctx.fillStyle = liqColor;
+          ctx.fillRect(vx - vialW / 2 + 2, liqTop, vialW - 4, liqH);
+
+          // Vigorous boiling/oxidation micro-bubbles inside vials during Stage 5
+          if (st === 4 && state.isPlaying) {
+            ctx.fillStyle = '#ffffff';
+            for (let b = 0; b < 3; b++) {
+              const by = liqTop + liqH - 4 - ((state.time * 28 + b * 11 + i * 7) % (liqH - 6));
+              const bx = vx + Math.sin(state.time * 10 + b + i) * 5;
+              ctx.beginPath();
+              ctx.arc(bx, by, 1.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Loose PTFE Cap on top of vial (Stages 3–6)
+          if (st >= 2) {
+            ctx.fillStyle = '#f8fafc';
+            drawRoundRect(ctx, vx - vialW / 2 - 2, vialTop - 6, vialW + 4, 7, 2);
+            ctx.fill();
+          }
+
+          // Vial label
+          ctx.fillStyle = isBlank ? '#38bdf8' : '#e2e8f0';
+          ctx.font = 'bold 8px JetBrains Mono';
+          ctx.textAlign = 'center';
+          ctx.fillText(vialLabels[i], vx, vialTop + vialH + 11);
+        }
+      }
+
+      // =========================================================
+      // Animated Microwave Waves Entering Cavity (Stage 5)
+      // =========================================================
+      if (st === 4) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.75)';
+        ctx.lineWidth = 2;
+
+        // Draw sinusoidal microwave wave from right magnetron into chamber
+        ctx.beginPath();
+        const waveStartX = vLeft + vesselW + 16;
+        const waveEndX = vLeft + 24;
+        for (let wx = waveStartX; wx >= waveEndX; wx -= 3) {
+          const wy = cy + Math.sin((wx * 0.14) + state.mwPhase) * 14;
+          if (wx === waveStartX) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // --- Real-Time Temperature & Pressure Ramp Chart ---
+    function renderRampChart() {
+      const w = rampCanvas.clientWidth;
+      const h = rampCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const method = METHODS[state.methodKey];
+      const stage = STAGES[state.activeStage];
+
+      rCtx.fillStyle = '#070b14';
+      rCtx.fillRect(0, 0, w, h);
+
+      const padL = 36, padR = 36, padT = 16, padB = 24;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Grid lines
+      rCtx.strokeStyle = '#1e293b';
+      rCtx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        rCtx.beginPath();
+        rCtx.moveTo(padL, y);
+        rCtx.lineTo(w - padR, y);
+        rCtx.stroke();
+      }
+
+      // Y-Axis Labels (Left: Temp 0–250°C, Right: Pressure 0–160 bar)
+      rCtx.font = '9px JetBrains Mono';
+      rCtx.fillStyle = '#fb923c';
+      rCtx.textAlign = 'right';
+      rCtx.fillText('250°', padL - 5, padT + 6);
+      rCtx.fillText('25°', padL - 5, padT + plotH);
+
+      rCtx.fillStyle = '#22d3ee';
+      rCtx.textAlign = 'left';
+      rCtx.fillText('160b', w - padR + 5, padT + 6);
+      rCtx.fillText('1b', w - padR + 5, padT + plotH);
+
+      // X-Axis Time Labels
+      rCtx.fillStyle = '#64748b';
+      rCtx.textAlign = 'center';
+      ['0m (N₂)', '10m (Ramp)', '25m (Hold)', '35m (Cool)'].forEach((lbl, idx) => {
+        const x = padL + (idx / 3) * plotW;
+        rCtx.fillText(lbl, x, h - 6);
+      });
+
+      // Helper functions to compute Temp(t) and Press(t) for t in [0, 1]
+      function getTempAt(t) {
+        if (t < 0.15) return 25; // Pre-pressurization
+        if (t < 0.45) {
+          // Linear microwave heating ramp
+          const f = (t - 0.15) / 0.30;
+          return 25 + f * (method.targetTemp - 25);
+        }
+        if (t < 0.78) return method.targetTemp; // Hold
+        // Cooling
+        const f = (t - 0.78) / 0.22;
+        return method.targetTemp - f * (method.targetTemp - 40);
+      }
+
+      function getPressAt(t) {
+        if (t < 0.15) {
+          // N2 pre-pressurization 1 -> 40 bar
+          return 1 + (t / 0.15) * 39;
+        }
+        if (t < 0.45) {
+          const f = (t - 0.15) / 0.30;
+          if (method.isOverload && f > 0.65) {
+            // Sudden exothermic spike!
+            return 40 + (f * (method.peakPress - 40)) + Math.sin((f - 0.65) * 18) * 12;
+          }
+          return 40 + f * (method.peakPress - 40);
+        }
+        if (t < 0.78) {
+          if (method.isOverload) return 25; // Vented abruptly after spike!
+          return method.peakPress;
+        }
+        const f = (t - 0.78) / 0.22;
+        const startP = method.isOverload ? 25 : method.peakPress;
+        return Math.max(1, startP - f * (startP - 1));
+      }
+
+      // Plot Temperature Curve (Orange)
+      rCtx.strokeStyle = '#fb923c';
+      rCtx.lineWidth = 2.2;
+      rCtx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100;
+        const x = padL + t * plotW;
+        const y = padT + plotH - ((getTempAt(t) / 250) * plotH);
+        if (i === 0) rCtx.moveTo(x, y);
+        else rCtx.lineTo(x, y);
+      }
+      rCtx.stroke();
+
+      // Plot Pressure Curve (Cyan or Rose if Overload)
+      rCtx.strokeStyle = method.isOverload ? '#f43f5e' : '#22d3ee';
+      rCtx.lineWidth = 2.2;
+      rCtx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100;
+        const x = padL + t * plotW;
+        const y = padT + plotH - ((getPressAt(t) / 160) * plotH);
+        if (i === 0) rCtx.moveTo(x, y);
+        else rCtx.lineTo(x, y);
+      }
+      rCtx.stroke();
+
+      // Draw Current Stage Vertical Cursor Line
+      const curT = stage.rampProgress;
+      const curX = padL + curT * plotW;
+      rCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      rCtx.setLineDash([4, 3]);
+      rCtx.lineWidth = 1.5;
+      rCtx.beginPath();
+      rCtx.moveTo(curX, padT);
+      rCtx.lineTo(curX, padT + plotH);
+      rCtx.stroke();
+      rCtx.setLineDash([]);
+
+      // Cursor dots on both curves
+      const dotTempY = padT + plotH - ((getTempAt(curT) / 250) * plotH);
+      const dotPressY = padT + plotH - ((getPressAt(curT) / 160) * plotH);
+
+      rCtx.fillStyle = '#fb923c';
+      rCtx.beginPath(); rCtx.arc(curX, dotTempY, 4, 0, Math.PI * 2); rCtx.fill();
+
+      rCtx.fillStyle = method.isOverload ? '#f43f5e' : '#22d3ee';
+      rCtx.beginPath(); rCtx.arc(curX, dotPressY, 4, 0, Math.PI * 2); rCtx.fill();
+    }
+
+    // --- Animation Loop ---
+    let lastTs = 0;
+    function animate(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      renderSRCScene(dt);
+      renderRampChart();
+
+      requestAnimationFrame(animate);
+    }
+
+    // --- Event Listeners ---
+    methodSelect.addEventListener('change', (e) => {
+      state.methodKey = e.target.value;
+      updateTelemetry();
+    });
+
+    fixFaultBtn.addEventListener('click', () => {
+      state.methodKey = 'sludge';
+      methodSelect.value = 'sludge';
+      updateTelemetry();
+    });
+
+    playToggleBtn.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Live Simulation';
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Paused (Inspect)';
+      }
+    });
+
+    prevStageBtn.addEventListener('click', () => selectStage(state.activeStage - 1));
+    nextStageBtn.addEventListener('click', () => selectStage(state.activeStage + 1));
+
+    tabPhysics.addEventListener('click', () => setTab('physics'));
+    tabOperator.addEventListener('click', () => setTab('operator'));
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // --- Bootstrap ---
+    window.onload = function () {
+      resizeCanvases();
+      selectStage(0);
+      requestAnimationFrame(animate);
+    };
+  </script>
+
+</body></html>
