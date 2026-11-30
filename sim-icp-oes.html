@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICP-OES Interactive Instrument Simulator | Analytical Lab Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0b101b',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+    }
+    .glow-amber {
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-3{bottom:0.75rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-0{top:0px}.top-3{top:0.75rem}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-2\.5{height:0.625rem}.min-h-\[380px\]{min-height:380px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-2\.5{width:0.625rem}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-950\/90{background-color:rgb(69 26 3 / 0.9)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-sky-500\/10{background-color:rgb(14 165 233 / 0.1)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-925{--tw-bg-opacity:1;background-color:rgb(11 16 27 / var(--tw-bg-opacity, 1))}.bg-slate-925\/90{background-color:rgb(11 16 27 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-slate-950\/75{background-color:rgb(7 11 20 / 0.75)}.bg-transparent{background-color:transparent}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(7 11 20 / 0.6)}.bg-slate-950\/80{background-color:rgb(7 11 20 / 0.8)}.bg-slate-950\/90{background-color:rgb(7 11 20 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200\/80{color:rgb(253 230 138 / 0.8)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(7 11 20 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-600\/20{--tw-shadow-color:rgb(8 145 178 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-cyan-500\/30 *::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200 *::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-500\/30::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/40:hover{background-color:rgb(30 41 59 / 0.4)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[460px\]{min-height:460px}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Header Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-925/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">ICP-OES Virtual Instrument</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              Environmental Lab Edition
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Inductively Coupled Plasma Optical Emission Spectroscopy — End-to-End Flow &amp; Operator Diagnostics</p>
+        </div>
+      </div>
+
+      <!-- Sample Matrix & Fault Selector -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+          <label for="sampleSelect" class="text-xs font-medium text-slate-400 whitespace-nowrap">Sample Matrix:</label>
+          <select id="sampleSelect" class="bg-transparent text-xs sm:text-sm font-medium text-cyan-300 focus:outline-none cursor-pointer">
+            <option value="standard" class="bg-slate-900 text-slate-200">Multi-Element Calibration Std (10 ppm)</option>
+            <option value="soil" class="bg-slate-900 text-slate-200">Digested Soil / Sludge (High Fe, Cu, Pb)</option>
+            <option value="wastewater" class="bg-slate-900 text-slate-200">Industrial Wastewater Effluent (Zn, Cr, Ni)</option>
+            <option value="clogged" class="bg-slate-900 text-amber-400">⚠ Fault Mode: Clogged Nebulizer / High TDS</option>
+          </select>
+        </div>
+
+        <button id="playToggleBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition shadow-lg shadow-cyan-600/20 cursor-pointer">
+          <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+          <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"></path></svg>
+          <span id="playBtnText">Continuous Flow</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-5">
+
+    <!-- Left / Top Section: Interactive Canvas & Stage Timeline (7/12 cols on XL) -->
+    <div class="xl:col-span-7 flex flex-col gap-4">
+
+      <!-- Status Telemetry Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Argon Supply</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telemetryAr" class="font-mono text-sm sm:text-base font-semibold text-emerald-400">15.2 L/min</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">99.999%</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">RF Generator</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telemetryRf" class="font-mono text-sm sm:text-base font-semibold text-cyan-400">1300 W</span>
+            <span class="text-[10px] font-mono text-slate-400">27.12 MHz</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Plasma Core Temp</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telemetryTemp" class="font-mono text-sm sm:text-base font-semibold text-amber-400">~8,500 K</span>
+            <span class="text-[10px] text-slate-400">Toroidal</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Nebulizer Pressure</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telemetryNeb" class="font-mono text-sm sm:text-base font-semibold text-sky-400">210 kPa</span>
+            <span id="telemetryNebBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400">Normal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Instrument Schematic Canvas -->
+      <div class="relative bg-slate-925 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex-1 min-h-[380px] sm:min-h-[460px]">
+        <canvas id="icpCanvas" width="654" height="460"></canvas>
+
+        <!-- Canvas Hint Overlay -->
+        <div class="absolute top-3 left-3 pointer-events-none flex items-center gap-2 bg-slate-950/75 backdrop-blur-sm border border-slate-800/80 px-3 py-1.5 rounded-lg text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span>Click any instrument module to inspect physics &amp; operator checks</span>
+        </div>
+
+        <!-- Fault Warning Banner (Hidden unless Fault Mode active) -->
+        <div id="faultBanner" class="hidden absolute bottom-3 left-3 right-3 bg-amber-950/90 border border-amber-500/50 backdrop-blur-md rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">⚠️</span>
+            <div>
+              <div class="text-xs font-bold text-amber-300">HIGH TDS / SALT BLOCKAGE DETECTED IN NEBULIZER TIP</div>
+              <div class="text-[11px] text-amber-200/80">Backpressure spiked to 340 kPa. Aerosol mist reduced by 75% → Signal intensity &amp; recovery severely depressed!</div>
+            </div>
+          </div>
+          <button id="fixFaultBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition cursor-pointer">
+            Flush &amp; Clean Tip
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Stage Interactive Stepper Bar -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Analytical Pathway (Click Stage to Focus)</span>
+          <div class="flex items-center gap-1.5">
+            <button id="prevStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">← Prev</button>
+            <button id="nextStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">Next →</button>
+          </div>
+        </div>
+        <div id="stageButtons" class="grid grid-cols-2 sm:grid-cols-5 gap-2"><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-cyan-500/15 border-cyan-500/50 text-cyan-300 shadow-sm">
+          <span class="truncate">1. Nebulizer</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">2. Spray Chamber</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">3. ICP Torch &amp; Plasma</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">4. Optics &amp; Grating</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">5. Detector &amp; QA/QC</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button></div>
+      </div>
+    </div>
+
+    <!-- Right / Bottom Section: Operator Guide & Live Spectrum Readout (5/12 cols on XL) -->
+    <div class="xl:col-span-5 flex flex-col gap-4">
+
+      <!-- Stage Detail & Operator Manual Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="stageBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">STAGE 01 / 05</span>
+              <span id="stageSubtitle" class="text-xs font-medium text-slate-400">Liquid Transport &amp; Aerosol Generation</span>
+            </div>
+            <h2 id="stageTitle" class="text-lg sm:text-xl font-bold text-white mt-1.5">Peristaltic Pump &amp; Nebulizer</h2>
+          </div>
+        </div>
+
+        <!-- Tabs: Process Physics vs Operator Checklist -->
+        <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800/80">
+          <button id="tabPhysics" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 shadow transition cursor-pointer">
+            🔬 Working Principle
+          </button>
+          <button id="tabOperator" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            🛠️ Operator SOP &amp; Checks
+          </button>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div id="tabContentPhysics" class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <p>A <strong class="text-white">peristaltic pump</strong> draws acidified liquid sample (typically in 2% HNO<sub>3</sub>) at a steady flow rate (~1.0 mL/min) into the <strong class="text-cyan-300">nebulizer</strong>.</p>
+          <p>Inside the concentric nebulizer, high-velocity <strong class="text-sky-300">Argon nebulizer gas</strong> (~0.7 L/min) shears the liquid stream into a fine polydisperse aerosol mist.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-amber-400 font-semibold">Why Solid Samples Need Prep:</span> ICP-OES requires a liquid aerosol. Soil, sludge, or sediment samples must first undergo <strong class="text-white">Microwave Acid Digestion</strong> and filtration (&lt;0.45 µm) so particulates do not clog the narrow nebulizer capillary.
+          </div>
+        </div>
+
+        <div id="tabContentOperator" class="hidden space-y-2.5 text-sm text-slate-300">
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Inspect Peristaltic Tubing</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Check Tygon/Solvent Flex tubing for flattening or cracks; release pump tension clamps when idle to extend tubing life.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Verify Argon Supply Pressure</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Confirm high-purity Argon (99.999%) cylinder pressure is &gt;500 psi before starting plasma ignition.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Check TDS &amp; Filtration</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Keep Total Dissolved Solids (TDS) &lt; 0.5–1% and filter digested samples to prevent salt crystallization at the nebulizer tip.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Rinse Between Samples</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Aspirate 2% HNO₃ blank rinse for 30–45 seconds between samples to eliminate memory effects (especially for Hg or high Fe).</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Live Simulated Optical Spectrum & Concentration Table -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex-1 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Live Emission Spectrum &amp; Quantification</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            </h3>
+            <p class="text-xs text-slate-400">Characteristic atomic/ionic emission lines (nm) &amp; calculated concentration</p>
+          </div>
+          <span class="font-mono text-[11px] px-2 py-1 rounded bg-slate-950 border border-slate-800 text-slate-400">CCD Detector</span>
+        </div>
+
+        <!-- Mini Spectrum Canvas -->
+        <div class="h-36 w-full bg-slate-950 border border-slate-800/90 rounded-xl overflow-hidden relative">
+          <canvas id="spectrumCanvas" width="612" height="144"></canvas>
+        </div>
+
+        <!-- Element Readout Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-2 px-2">Analyte</th>
+                <th class="py-2 px-2">Wavelength</th>
+                <th class="py-2 px-2 text-right">Intensity (cps)</th>
+                <th class="py-2 px-2 text-right">Conc. (mg/L)</th>
+              </tr>
+            </thead>
+            <tbody id="elementTableBody" class="divide-y divide-slate-800/60 text-xs font-mono">
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#a855f7; box-shadow: 0 0 8px #a855f7"></span>
+            <span class="font-bold text-white">Pb</span>
+            <span class="text-slate-400 font-sans text-[11px]">Lead</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">220.35 nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">42,500</td>
+          <td class="py-2 px-2 text-right font-semibold text-emerald-400">
+            10.00
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#3b82f6; box-shadow: 0 0 8px #3b82f6"></span>
+            <span class="font-bold text-white">Fe</span>
+            <span class="text-slate-400 font-sans text-[11px]">Iron</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">238.20 nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">118,000</td>
+          <td class="py-2 px-2 text-right font-semibold text-emerald-400">
+            10.00
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#06b6d4; box-shadow: 0 0 8px #06b6d4"></span>
+            <span class="font-bold text-white">Cu</span>
+            <span class="text-slate-400 font-sans text-[11px]">Copper</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">324.75 nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">164,000</td>
+          <td class="py-2 px-2 text-right font-semibold text-emerald-400">
+            10.00
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981; box-shadow: 0 0 8px #10b981"></span>
+            <span class="font-bold text-white">Zn</span>
+            <span class="text-slate-400 font-sans text-[11px]">Zinc</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">213.86 nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">89,000</td>
+          <td class="py-2 px-2 text-right font-semibold text-emerald-400">
+            10.00
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b"></span>
+            <span class="font-bold text-white">Cr</span>
+            <span class="text-slate-400 font-sans text-[11px]">Chromium</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">267.72 nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">95,000</td>
+          <td class="py-2 px-2 text-right font-semibold text-emerald-400">
+            10.00
+          </td>
+        </tr>
+      </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * ICP-OES Interactive Simulator
+     * Models all 5 core stages:
+     * 1. Peristaltic Pump & Nebulizer
+     * 2. Cyclonic Spray Chamber & Waste Drain
+     * 3. Quartz ICP Torch & Copper RF Induction Coil (Toroidal Argon Plasma)
+     * 4. Entrance Slit, Polychromator & Diffraction Grating
+     * 5. CCD Solid-State Detector & Data Processing
+     */
+
+    // --- Stage Educational & Operator Content ---
+    const STAGES = [
+      {
+        id: 0,
+        shortName: "1. Nebulizer",
+        badge: "STAGE 01 / 05",
+        subtitle: "Liquid Transport & Aerosol Generation",
+        title: "Peristaltic Pump & Nebulizer",
+        physics: `
+          <p>A <strong class="text-white">peristaltic pump</strong> draws acidified liquid sample (typically in 2% HNO<sub>3</sub>) at a steady flow rate (~1.0 mL/min) into the <strong class="text-cyan-300">nebulizer</strong>.</p>
+          <p>Inside the concentric nebulizer, high-velocity <strong class="text-sky-300">Argon nebulizer gas</strong> (~0.7 L/min) shears the liquid stream into a fine polydisperse aerosol mist.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-amber-400 font-semibold">Why Solid Samples Need Prep:</span> ICP-OES requires a liquid aerosol. Soil, sludge, or sediment samples must first undergo <strong class="text-white">Microwave Acid Digestion</strong> and filtration (&lt;0.45 µm) so particulates do not clog the narrow nebulizer capillary.
+          </div>
+        `,
+        operator: [
+          { title: "Inspect Peristaltic Tubing", desc: "Check Tygon/Solvent Flex tubing for flattening or cracks; release pump tension clamps when idle to extend tubing life." },
+          { title: "Verify Argon Supply Pressure", desc: "Confirm high-purity Argon (99.999%) cylinder pressure is >500 psi before starting plasma ignition." },
+          { title: "Check TDS & Filtration", desc: "Keep Total Dissolved Solids (TDS) < 0.5–1% and filter digested samples to prevent salt crystallization at the nebulizer tip." },
+          { title: "Rinse Between Samples", desc: "Aspirate 2% HNO₃ blank rinse for 30–45 seconds between samples to eliminate memory effects (especially for Hg or high Fe)." }
+        ]
+      },
+      {
+        id: 1,
+        shortName: "2. Spray Chamber",
+        badge: "STAGE 02 / 05",
+        subtitle: "Droplet Size Filtering & Conditioning",
+        title: "Cyclonic Spray Chamber",
+        physics: `
+          <p>The nebulizer produces droplets ranging from &lt;1 µm to &gt;100 µm. Large droplets cannot be completely vaporized in the plasma and would cause signal noise or extinguish the flame.</p>
+          <p>Inside the <strong class="text-cyan-300">cyclonic spray chamber</strong>, centrifugal force flings <strong class="text-slate-400">large droplets (&gt;10 µm)</strong> against the inner glass walls, where they coalesce and exit via the <strong class="text-indigo-400">waste drain</strong> (~95–98% of sample).</p>
+          <p>Only the <strong class="text-emerald-300">finest aerosol droplets (1–10 µm)</strong> remain suspended in the Argon stream and enter the base of the ICP torch.</p>
+        `,
+        operator: [
+          { title: "Verify Smooth Drain Flow", desc: "Ensure the peristaltic drain pump rate is slightly faster than sample uptake so liquid never pools in the spray chamber." },
+          { title: "Look for Wetting / Beading", desc: "A clean glass chamber drains in a smooth thin film. Water beading indicates organic/grease contamination—clean with 5% nitric acid or mild surfactant." },
+          { title: "Check O-Rings & Ball Joint", desc: "Ensure tight seals between the nebulizer, spray chamber, and torch base; air leaks destabilize the plasma." }
+        ]
+      },
+      {
+        id: 2,
+        shortName: "3. ICP Torch & Plasma",
+        badge: "STAGE 03 / 05",
+        subtitle: "Ionization, Atomization & Excitation",
+        title: "Quartz Torch & RF Induction Coil",
+        physics: `
+          <p>A <strong class="text-amber-400">Radio Frequency (RF) generator</strong> passes high-frequency alternating current (27.12 or 40.68 MHz) through a water-cooled <strong class="text-orange-400">copper load coil</strong> wrapped around a three-concentric-tube <strong class="text-white">quartz torch</strong>.</p>
+          <p>An oscillating magnetic field is created. A high-voltage Tesla spark seeds free electrons into the Argon stream, accelerating them to ionize Argon into a self-sustaining <strong class="text-cyan-300">6,000–10,000 K toroidal plasma</strong>.</p>
+          <p>As sample aerosol punches through the central channel, it undergoes: <span class="font-mono text-xs text-amber-300">Desolvation → Vaporization → Atomization → Ionization &amp; Excitation</span>.</p>
+        `,
+        operator: [
+          { title: "Inspect Quartz Torch & Injector", desc: "Check the central alumina/quartz injector tip for salt deposits or devitrification (cloudy white etching) before ignition." },
+          { title: "Check Chiller Coolant", desc: "Verify water chiller temperature (~18–20 °C) and flow rate—the RF coil and optical bench rely on active cooling." },
+          { title: "Viewing Mode (Axial vs. Radial)", desc: "Use Axial view for ultra-trace environmental ppb levels (Pb, Cd, As) and Radial view for high-concentration matrix elements (Fe, Ca, Na)." }
+        ]
+      },
+      {
+        id: 3,
+        shortName: "4. Optics & Grating",
+        badge: "STAGE 04 / 05",
+        subtitle: "Polychromatic Light Dispersion",
+        title: "Optical Bench & Diffraction Grating",
+        physics: `
+          <p>As excited atoms and ions relax back to lower energy orbitals, they emit <strong class="text-white">photons at element-specific wavelengths</strong> (mostly UV and visible, 165–800 nm).</p>
+          <p>Emitted light passes through an <strong class="text-cyan-300">entrance slit</strong> and collimating mirror onto a high-resolution <strong class="text-purple-300">diffraction grating</strong> (or Echelle grating + prism).</p>
+          <p>The grating separates overlapping multi-element light into discrete monochromatic wavelengths simultaneously—allowing multi-element analysis in seconds.</p>
+        `,
+        operator: [
+          { title: "Optical Purge Gas (N₂ or Ar)", desc: "UV wavelengths below 190 nm (e.g., As 189.04 nm, P 177.49 nm) are absorbed by oxygen in air. Ensure optical bench purge gas is flowing." },
+          { title: "Thermal Stabilization", desc: "Allow 30–60 minutes warm-up after startup so the thermally stabilized optical bench prevents wavelength drift." },
+          { title: "Select Interference-Free Lines", desc: "In Fe-rich soil digests, iron emits hundreds of lines—pick secondary analyte wavelengths to avoid spectral overlap." }
+        ]
+      },
+      {
+        id: 4,
+        shortName: "5. Detector & QA/QC",
+        badge: "STAGE 05 / 05",
+        subtitle: "Signal Conversion & Quantification",
+        title: "CCD Detector & Calibration Readout",
+        physics: `
+          <p>Dispersed monochromatic light strikes a solid-state <strong class="text-cyan-300">Charge-Coupled Device (CCD)</strong> or CID detector cooled to sub-zero temperatures (Peltier cooled) to minimize dark current noise.</p>
+          <p>Photons generate electron charges proportional to emission intensity (counts per second, <span class="font-mono text-xs">cps</span>).</p>
+          <p>Instrument software compares net peak intensity against a <strong class="text-emerald-300">multi-point calibration curve</strong> (linear regression R² ≥ 0.999) to report exact concentrations in <span class="font-mono text-xs">µg/L (ppb)</span> or <span class="font-mono text-xs">mg/L (ppm)</span>.</p>
+        `,
+        operator: [
+          { title: "Internal Standard Monitoring", desc: "Spike Yttrium (Y 371.03 nm) or Scandium (Sc) online; if recovery drifts outside 80–120%, suspect matrix suppression or pump drift." },
+          { title: "Calibration Verification (CCV)", desc: "Run a Continuing Calibration Verification standard and blank every 10 samples to validate ongoing accuracy." },
+          { title: "Record Logbooks & Maintenance", desc: "Log Argon hours, RF hours, torch cleanings, and QC pass/fail status in the IITM instrument logbook." }
+        ]
+      }
+    ];
+
+    // --- Environmental Sample Profiles ---
+    const SAMPLES = {
+      standard: {
+        name: "Multi-Element Calibration Std",
+        liquidColor: "#38bdf8",
+        aerosolEfficiency: 1.0,
+        nebPressure: "210 kPa",
+        nebStatus: "Normal",
+        elements: [
+          { symbol: "Pb", name: "Lead", wavelength: 220.35, color: "#a855f7", conc: 10.00, baseCps: 42500 },
+          { symbol: "Fe", name: "Iron", wavelength: 238.20, color: "#3b82f6", conc: 10.00, baseCps: 118000 },
+          { symbol: "Cu", name: "Copper", wavelength: 324.75, color: "#06b6d4", conc: 10.00, baseCps: 164000 },
+          { symbol: "Zn", name: "Zinc", wavelength: 213.86, color: "#10b981", conc: 10.00, baseCps: 89000 },
+          { symbol: "Cr", name: "Chromium", wavelength: 267.72, color: "#f59e0b", conc: 10.00, baseCps: 95000 }
+        ]
+      },
+      soil: {
+        name: "Digested Soil / Sludge",
+        liquidColor: "#fbbf24",
+        aerosolEfficiency: 0.96,
+        nebPressure: "218 kPa",
+        nebStatus: "Normal",
+        elements: [
+          { symbol: "Pb", name: "Lead", wavelength: 220.35, color: "#a855f7", conc: 14.80, baseCps: 62900 },
+          { symbol: "Fe", name: "Iron", wavelength: 238.20, color: "#3b82f6", conc: 84.50, baseCps: 997100 },
+          { symbol: "Cu", name: "Copper", wavelength: 324.75, color: "#06b6d4", conc: 22.40, baseCps: 367360 },
+          { symbol: "Zn", name: "Zinc", wavelength: 213.86, color: "#10b981", conc: 31.20, baseCps: 277680 },
+          { symbol: "Cr", name: "Chromium", wavelength: 267.72, color: "#f59e0b", conc: 6.15, baseCps: 58425 }
+        ]
+      },
+      wastewater: {
+        name: "Wastewater Effluent",
+        liquidColor: "#34d399",
+        aerosolEfficiency: 0.99,
+        nebPressure: "212 kPa",
+        nebStatus: "Normal",
+        elements: [
+          { symbol: "Pb", name: "Lead", wavelength: 220.35, color: "#a855f7", conc: 0.45, baseCps: 1912 },
+          { symbol: "Fe", name: "Iron", wavelength: 238.20, color: "#3b82f6", conc: 3.20, baseCps: 37760 },
+          { symbol: "Cu", name: "Copper", wavelength: 324.75, color: "#06b6d4", conc: 1.85, baseCps: 30340 },
+          { symbol: "Zn", name: "Zinc", wavelength: 213.86, color: "#10b981", conc: 12.60, baseCps: 112140 },
+          { symbol: "Cr", name: "Chromium", wavelength: 267.72, color: "#f59e0b", conc: 8.90, baseCps: 84550 }
+        ]
+      },
+      clogged: {
+        name: "Clogged Nebulizer Fault",
+        liquidColor: "#f97316",
+        aerosolEfficiency: 0.24,
+        nebPressure: "342 kPa",
+        nebStatus: "HIGH PRESSURE",
+        elements: [
+          { symbol: "Pb", name: "Lead", wavelength: 220.35, color: "#a855f7", conc: 2.35, baseCps: 9980 },
+          { symbol: "Fe", name: "Iron", wavelength: 238.20, color: "#3b82f6", conc: 2.41, baseCps: 28430 },
+          { symbol: "Cu", name: "Copper", wavelength: 324.75, color: "#06b6d4", conc: 2.38, baseCps: 39030 },
+          { symbol: "Zn", name: "Zinc", wavelength: 213.86, color: "#10b981", conc: 2.40, baseCps: 21360 },
+          { symbol: "Cr", name: "Chromium", wavelength: 267.72, color: "#f59e0b", conc: 2.32, baseCps: 22040 }
+        ]
+      }
+    };
+
+    // --- Application State ---
+    const state = {
+      activeStage: 0,
+      isPlaying: true,
+      activeTab: 'physics', // 'physics' | 'operator'
+      sampleKey: 'standard',
+      time: 0,
+      pumpAngle: 0,
+      particles: [],
+      drainDroplets: [],
+      plasmaParticles: [],
+      hitboxes: [] // populated during render for canvas click detection
+    };
+
+    // --- DOM References ---
+    const icpCanvas = document.getElementById('icpCanvas');
+    const icpCtx = icpCanvas.getContext('2d');
+    const spectrumCanvas = document.getElementById('spectrumCanvas');
+    const specCtx = spectrumCanvas.getContext('2d');
+
+    const sampleSelect = document.getElementById('sampleSelect');
+    const playToggleBtn = document.getElementById('playToggleBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playBtnText = document.getElementById('playBtnText');
+    const stageButtonsContainer = document.getElementById('stageButtons');
+    const prevStageBtn = document.getElementById('prevStageBtn');
+    const nextStageBtn = document.getElementById('nextStageBtn');
+    const faultBanner = document.getElementById('faultBanner');
+    const fixFaultBtn = document.getElementById('fixFaultBtn');
+
+    const tabPhysics = document.getElementById('tabPhysics');
+    const tabOperator = document.getElementById('tabOperator');
+    const tabContentPhysics = document.getElementById('tabContentPhysics');
+    const tabContentOperator = document.getElementById('tabContentOperator');
+
+    // --- Initialize Stage Buttons ---
+    function renderStageButtons() {
+      stageButtonsContainer.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const isActive = state.activeStage === idx;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer ${
+          isActive
+            ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-300 shadow-sm'
+            : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${st.shortName}</span>
+          <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-cyan-400' : 'bg-slate-700'}"></span>
+        `;
+        btn.addEventListener('click', () => selectStage(idx));
+        stageButtonsContainer.appendChild(btn);
+      });
+    }
+
+    // --- Update Stage Info Card ---
+    function selectStage(idx) {
+      state.activeStage = (idx + STAGES.length) % STAGES.length;
+      const stage = STAGES[state.activeStage];
+
+      document.getElementById('stageBadge').textContent = stage.badge;
+      document.getElementById('stageSubtitle').textContent = stage.subtitle;
+      document.getElementById('stageTitle').textContent = stage.title;
+      tabContentPhysics.innerHTML = stage.physics;
+
+      tabContentOperator.innerHTML = stage.operator.map(item => `
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">${item.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      renderStageButtons();
+    }
+
+    // --- Tab Switching ---
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      if (tabName === 'physics') {
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 shadow transition cursor-pointer';
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentPhysics.classList.remove('hidden');
+        tabContentOperator.classList.add('hidden');
+      } else {
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 shadow transition cursor-pointer';
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentOperator.classList.remove('hidden');
+        tabContentPhysics.classList.add('hidden');
+      }
+    }
+
+    // --- Update Sample Matrix & Telemetry ---
+    function updateSampleUI() {
+      const sample = SAMPLES[state.sampleKey];
+      const isFault = state.sampleKey === 'clogged';
+
+      // Telemetry updates
+      const nebEl = document.getElementById('telemetryNeb');
+      const nebBadge = document.getElementById('telemetryNebBadge');
+      nebEl.textContent = sample.nebPressure;
+      nebBadge.textContent = sample.nebStatus;
+
+      if (isFault) {
+        nebEl.className = 'font-mono text-sm sm:text-base font-semibold text-amber-400';
+        nebBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
+        faultBanner.classList.remove('hidden');
+      } else {
+        nebEl.className = 'font-mono text-sm sm:text-base font-semibold text-sky-400';
+        nebBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400';
+        faultBanner.classList.add('hidden');
+      }
+
+      // Element Table updates
+      const tbody = document.getElementById('elementTableBody');
+      tbody.innerHTML = sample.elements.map(el => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${el.color}; box-shadow: 0 0 8px ${el.color}"></span>
+            <span class="font-bold text-white">${el.symbol}</span>
+            <span class="text-slate-400 font-sans text-[11px]">${el.name}</span>
+          </td>
+          <td class="py-2 px-2 text-slate-300">${el.wavelength.toFixed(2)} nm</td>
+          <td class="py-2 px-2 text-right text-cyan-300">${el.baseCps.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right font-semibold ${isFault ? 'text-amber-400' : 'text-emerald-400'}">
+            ${el.conc.toFixed(2)}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // --- Responsive Canvas Resizing ---
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+
+      const icpRect = icpCanvas.parentElement.getBoundingClientRect();
+      icpCanvas.width = icpRect.width * dpr;
+      icpCanvas.height = icpRect.height * dpr;
+      icpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const specRect = spectrumCanvas.parentElement.getBoundingClientRect();
+      spectrumCanvas.width = specRect.width * dpr;
+      spectrumCanvas.height = specRect.height * dpr;
+      specCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // --- Helper: Rounded Rectangle ---
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // --- Main ICP-OES Schematic & Particle Animation Renderer ---
+    function renderICPSchematic(dt) {
+      const w = icpCanvas.clientWidth;
+      const h = icpCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const sample = SAMPLES[state.sampleKey];
+      const isFault = state.sampleKey === 'clogged';
+
+      // Clear background with subtle engineering grid
+      icpCtx.fillStyle = '#070b14';
+      icpCtx.fillRect(0, 0, w, h);
+
+      icpCtx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      icpCtx.lineWidth = 1;
+      const gridStep = 28;
+      for (let gx = 0; gx < w; gx += gridStep) {
+        icpCtx.beginPath();
+        icpCtx.moveTo(gx, 0);
+        icpCtx.lineTo(gx, h);
+        icpCtx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += gridStep) {
+        icpCtx.beginPath();
+        icpCtx.moveTo(0, gy);
+        icpCtx.lineTo(w, gy);
+        icpCtx.stroke();
+      }
+
+      // Compute responsive layout coordinates across 5 modules
+      const padX = Math.max(24, w * 0.04);
+      const usableW = w - padX * 2;
+      const midY = h * 0.48;
+
+      // Key horizontal anchors
+      const beakerX = padX + usableW * 0.04;
+      const pumpX = padX + usableW * 0.14;
+      const nebX = padX + usableW * 0.24;
+      const chamberX = padX + usableW * 0.34;
+      const torchX = padX + usableW * 0.52;
+      const slitX = padX + usableW * 0.70;
+      const gratingX = padX + usableW * 0.81;
+      const detectorX = padX + usableW * 0.93;
+
+      // Store hitboxes for stage clicks
+      state.hitboxes = [
+        { stage: 0, x: beakerX - 25, y: midY - 70, w: (nebX - beakerX) + 55, h: 170 },
+        { stage: 1, x: chamberX - 38, y: midY - 75, w: 76, h: 185 },
+        { stage: 2, x: torchX - 55, y: midY - 95, w: 125, h: 190 },
+        { stage: 3, x: slitX - 25, y: midY - 95, w: (gratingX - slitX) + 55, h: 190 },
+        { stage: 4, x: detectorX - 30, y: midY - 95, w: 65, h: 190 }
+      ];
+
+      // Draw Active Stage Highlight Halo
+      const activeBox = state.hitboxes[state.activeStage];
+      if (activeBox) {
+        icpCtx.save();
+        drawRoundRect(icpCtx, activeBox.x, activeBox.y, activeBox.w, activeBox.h, 14);
+        icpCtx.fillStyle = 'rgba(34, 211, 238, 0.05)';
+        icpCtx.fill();
+        icpCtx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+        icpCtx.setLineDash([5, 4]);
+        icpCtx.lineWidth = 1.5;
+        icpCtx.stroke();
+        icpCtx.restore();
+      }
+
+      // =========================================================
+      // STAGE 1: Sample Beaker, Peristaltic Pump & Nebulizer
+      // =========================================================
+      // Sample Beaker
+      const bW = 36, bH = 48;
+      const bTop = midY + 35;
+      icpCtx.strokeStyle = '#64748b';
+      icpCtx.lineWidth = 2;
+      drawRoundRect(icpCtx, beakerX - bW / 2, bTop, bW, bH, 4);
+      icpCtx.stroke();
+
+      // Liquid inside beaker
+      icpCtx.fillStyle = sample.liquidColor + '55';
+      icpCtx.fillRect(beakerX - bW / 2 + 2, bTop + 14, bW - 4, bH - 16);
+      icpCtx.fillStyle = '#94a3b8';
+      icpCtx.font = '600 10px Inter';
+      icpCtx.textAlign = 'center';
+      icpCtx.fillText('SAMPLE', beakerX, bTop + bH + 14);
+
+      // Capillary tube from beaker -> pump -> nebulizer
+      icpCtx.strokeStyle = sample.liquidColor;
+      icpCtx.lineWidth = 3;
+      icpCtx.beginPath();
+      icpCtx.moveTo(beakerX, bTop + 36);
+      icpCtx.lineTo(beakerX, midY);
+      icpCtx.lineTo(nebX + 18, midY);
+      icpCtx.stroke();
+
+      // Peristaltic Pump Roller Wheel
+      const pumpR = 18;
+      icpCtx.fillStyle = '#0f172a';
+      icpCtx.strokeStyle = state.activeStage === 0 ? '#22d3ee' : '#475569';
+      icpCtx.lineWidth = 2;
+      icpCtx.beginPath();
+      icpCtx.arc(pumpX, midY, pumpR, 0, Math.PI * 2);
+      icpCtx.fill();
+      icpCtx.stroke();
+
+      // Rotating pump rollers
+      for (let i = 0; i < 4; i++) {
+        const ang = state.pumpAngle + (i * Math.PI) / 2;
+        const rx = pumpX + Math.cos(ang) * (pumpR - 6);
+        const ry = midY + Math.sin(ang) * (pumpR - 6);
+        icpCtx.fillStyle = '#38bdf8';
+        icpCtx.beginPath();
+        icpCtx.arc(rx, ry, 3, 0, Math.PI * 2);
+        icpCtx.fill();
+      }
+      icpCtx.fillStyle = '#94a3b8';
+      icpCtx.font = '500 10px Inter';
+      icpCtx.fillText('Pump', pumpX, midY - 25);
+
+      // Argon Nebulizer Gas Line (from bottom)
+      icpCtx.strokeStyle = '#38bdf8';
+      icpCtx.lineWidth = 2;
+      icpCtx.setLineDash([4, 3]);
+      icpCtx.beginPath();
+      icpCtx.moveTo(nebX + 6, midY + 55);
+      icpCtx.lineTo(nebX + 6, midY + 8);
+      icpCtx.stroke();
+      icpCtx.setLineDash([]);
+      icpCtx.fillStyle = '#38bdf8';
+      icpCtx.font = '600 10px JetBrains Mono';
+      icpCtx.fillText('Ar Gas', nebX + 6, midY + 68);
+
+      // Nebulizer Nozzle Cone
+      icpCtx.fillStyle = isFault ? '#f59e0b' : '#94a3b8';
+      icpCtx.beginPath();
+      icpCtx.moveTo(nebX - 6, midY - 7);
+      icpCtx.lineTo(nebX + 22, midY - 2);
+      icpCtx.lineTo(nebX + 22, midY + 2);
+      icpCtx.lineTo(nebX - 6, midY + 7);
+      icpCtx.closePath();
+      icpCtx.fill();
+
+      // =========================================================
+      // STAGE 2: Cyclonic Spray Chamber & Waste Drain
+      // =========================================================
+      const chW = 54, chH = 92;
+      icpCtx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+      icpCtx.strokeStyle = state.activeStage === 1 ? '#22d3ee' : '#64748b';
+      icpCtx.lineWidth = 2;
+      drawRoundRect(icpCtx, chamberX - chW / 2, midY - chH / 2, chW, chH, 20);
+      icpCtx.fill();
+      icpCtx.stroke();
+
+      // Inner baffle tube
+      icpCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      icpCtx.lineWidth = 1.5;
+      icpCtx.beginPath();
+      icpCtx.moveTo(chamberX + 4, midY - chH / 2 + 10);
+      icpCtx.lineTo(chamberX + 4, midY + 18);
+      icpCtx.stroke();
+
+      // Waste Drain Tube at bottom of Spray Chamber
+      icpCtx.strokeStyle = '#6366f1';
+      icpCtx.lineWidth = 3;
+      icpCtx.beginPath();
+      icpCtx.moveTo(chamberX, midY + chH / 2);
+      icpCtx.lineTo(chamberX, midY + chH / 2 + 32);
+      icpCtx.stroke();
+
+      // Waste Beaker
+      icpCtx.strokeStyle = '#475569';
+      icpCtx.lineWidth = 1.5;
+      drawRoundRect(icpCtx, chamberX - 14, midY + chH / 2 + 32, 28, 24, 3);
+      icpCtx.stroke();
+      icpCtx.fillStyle = 'rgba(99, 102, 241, 0.35)';
+      icpCtx.fillRect(chamberX - 12, midY + chH / 2 + 42, 24, 12);
+      icpCtx.fillStyle = '#818cf8';
+      icpCtx.font = '600 9px Inter';
+      icpCtx.fillText('WASTE (97%)', chamberX, midY + chH / 2 + 68);
+
+      icpCtx.fillStyle = '#cbd5e1';
+      icpCtx.font = '600 10px Inter';
+      icpCtx.fillText('Spray Chamber', chamberX, midY - chH / 2 - 10);
+
+      // Transfer tube from Spray Chamber -> Quartz Torch Injector
+      icpCtx.strokeStyle = '#64748b';
+      icpCtx.lineWidth = 5;
+      icpCtx.beginPath();
+      icpCtx.moveTo(chamberX + chW / 2, midY - 12);
+      icpCtx.lineTo(torchX - 42, midY - 12);
+      icpCtx.stroke();
+
+      // =========================================================
+      // STAGE 3: Quartz ICP Torch, RF Copper Coil & Glowing Plasma
+      // =========================================================
+      const torchL = 88, torchH = 34;
+      // Outer Quartz Tube
+      icpCtx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+      icpCtx.strokeStyle = state.activeStage === 2 ? '#22d3ee' : '#94a3b8';
+      icpCtx.lineWidth = 2;
+      icpCtx.strokeRect(torchX - 42, midY - torchH / 2 - 12, torchL, torchH);
+
+      // Central Injector Tube
+      icpCtx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
+      icpCtx.lineWidth = 1.5;
+      icpCtx.beginPath();
+      icpCtx.moveTo(torchX - 42, midY - 15);
+      icpCtx.lineTo(torchX + 10, midY - 15);
+      icpCtx.moveTo(torchX - 42, midY - 9);
+      icpCtx.lineTo(torchX + 10, midY - 9);
+      icpCtx.stroke();
+
+      // Toroidal Argon Plasma Flame (Animated flicker)
+      const flicker = Math.sin(state.time * 18) * 2.5 + Math.cos(state.time * 31) * 1.5;
+      const plasmaStartX = torchX + 14;
+      const plasmaLen = 68 + flicker;
+
+      const plasmaGrad = icpCtx.createRadialGradient(
+        plasmaStartX + 18, midY - 12, 3,
+        plasmaStartX + 26, midY - 12, plasmaLen * 0.72
+      );
+      plasmaGrad.addColorStop(0, '#ffffff');
+      plasmaGrad.addColorStop(0.25, '#67e8f9');
+      plasmaGrad.addColorStop(0.6, 'rgba(14, 165, 233, 0.75)');
+      plasmaGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+      icpCtx.fillStyle = plasmaGrad;
+      icpCtx.beginPath();
+      icpCtx.ellipse(plasmaStartX + 26, midY - 12, plasmaLen * 0.68, 22 + flicker * 0.4, 0, 0, Math.PI * 2);
+      icpCtx.fill();
+
+      // Inner Sample Analytical Channel through Plasma
+      icpCtx.strokeStyle = sample.liquidColor;
+      icpCtx.lineWidth = isFault ? 1.5 : 3.5;
+      icpCtx.beginPath();
+      icpCtx.moveTo(plasmaStartX - 4, midY - 12);
+      icpCtx.lineTo(plasmaStartX + 46, midY - 12);
+      icpCtx.stroke();
+
+      // Copper RF Induction Coil Rings (3 turns)
+      for (let c = 0; c < 3; c++) {
+        const cx = torchX + 18 + c * 11;
+        icpCtx.strokeStyle = '#f97316';
+        icpCtx.lineWidth = 4;
+        icpCtx.beginPath();
+        icpCtx.moveTo(cx, midY - torchH / 2 - 17);
+        icpCtx.lineTo(cx, midY + torchH / 2 - 7);
+        icpCtx.stroke();
+
+        // Copper highlight
+        icpCtx.strokeStyle = '#fdba74';
+        icpCtx.lineWidth = 1.2;
+        icpCtx.beginPath();
+        icpCtx.moveTo(cx - 1, midY - torchH / 2 - 17);
+        icpCtx.lineTo(cx - 1, midY + torchH / 2 - 7);
+        icpCtx.stroke();
+      }
+
+      icpCtx.fillStyle = '#fb923c';
+      icpCtx.font = '600 10px Inter';
+      icpCtx.fillText('RF Coil (27 MHz)', torchX + 28, midY + 34);
+      icpCtx.fillStyle = '#67e8f9';
+      icpCtx.fillText('~8,500 K Plasma', torchX + 35, midY - 46);
+
+      // =========================================================
+      // STAGE 4: Optical Entrance Slit & Diffraction Grating
+      // =========================================================
+      // Polychromatic Light Beam from Plasma -> Slit -> Grating
+      const beamAlpha = isFault ? 0.25 : 0.65;
+      const polyGrad = icpCtx.createLinearGradient(plasmaStartX + 45, midY - 12, gratingX, midY - 12);
+      polyGrad.addColorStop(0, `rgba(224, 242, 254, ${beamAlpha})`);
+      polyGrad.addColorStop(1, `rgba(186, 230, 253, ${beamAlpha * 0.8})`);
+
+      icpCtx.fillStyle = polyGrad;
+      icpCtx.beginPath();
+      icpCtx.moveTo(plasmaStartX + 42, midY - 22);
+      icpCtx.lineTo(slitX, midY - 14);
+      icpCtx.lineTo(slitX, midY - 10);
+      icpCtx.lineTo(plasmaStartX + 42, midY - 2);
+      icpCtx.closePath();
+      icpCtx.fill();
+
+      // Entrance Slit Barrier
+      icpCtx.fillStyle = '#334155';
+      icpCtx.fillRect(slitX - 3, midY - 52, 6, 35);
+      icpCtx.fillRect(slitX - 3, midY - 7, 6, 35);
+      icpCtx.fillStyle = '#94a3b8';
+      icpCtx.font = '500 10px Inter';
+      icpCtx.fillText('Slit', slitX, midY + 42);
+
+      // Focused Beam from Slit -> Diffraction Grating
+      icpCtx.strokeStyle = `rgba(224, 242, 254, ${beamAlpha + 0.15})`;
+      icpCtx.lineWidth = 3;
+      icpCtx.beginPath();
+      icpCtx.moveTo(slitX + 3, midY - 12);
+      icpCtx.lineTo(gratingX, midY - 12);
+      icpCtx.stroke();
+
+      // Diffraction Grating Element (Angled reflective prism/grating)
+      icpCtx.save();
+      icpCtx.translate(gratingX, midY - 12);
+      icpCtx.rotate(-0.35);
+      icpCtx.fillStyle = '#1e293b';
+      icpCtx.strokeStyle = state.activeStage === 3 ? '#22d3ee' : '#a855f7';
+      icpCtx.lineWidth = 2.5;
+      icpCtx.fillRect(-6, -26, 12, 52);
+      icpCtx.strokeRect(-6, -26, 12, 52);
+      // Grating grooves
+      icpCtx.strokeStyle = '#c084fc';
+      icpCtx.lineWidth = 1;
+      for (let g = -20; g <= 20; g += 5) {
+        icpCtx.beginPath();
+        icpCtx.moveTo(-6, g);
+        icpCtx.lineTo(-2, g);
+        icpCtx.stroke();
+      }
+      icpCtx.restore();
+
+      icpCtx.fillStyle = '#c084fc';
+      icpCtx.font = '600 10px Inter';
+      icpCtx.fillText('Grating', gratingX, midY + 42);
+
+      // =========================================================
+      // STAGE 5: Dispersed Spectral Beams & CCD Detector Array
+      // =========================================================
+      const detH = 110;
+      const detTop = midY - 12 - detH / 2;
+
+      // Draw dispersed element emission rays from Grating -> Detector
+      sample.elements.forEach((el, idx) => {
+        const targetY = detTop + 14 + idx * ((detH - 28) / (sample.elements.length - 1));
+        const rayOpacity = isFault ? 0.25 : Math.min(0.95, 0.35 + (el.conc / 40) * 0.6);
+
+        icpCtx.strokeStyle = el.color;
+        icpCtx.globalAlpha = rayOpacity;
+        icpCtx.lineWidth = isFault ? 1.5 : 2.5;
+        icpCtx.beginPath();
+        icpCtx.moveTo(gratingX + 4, midY - 12);
+        icpCtx.lineTo(detectorX - 8, targetY);
+        icpCtx.stroke();
+        icpCtx.globalAlpha = 1.0;
+
+        // Pixel hit glow on CCD
+        icpCtx.fillStyle = el.color;
+        icpCtx.beginPath();
+        icpCtx.arc(detectorX - 6, targetY, isFault ? 2 : 3.5, 0, Math.PI * 2);
+        icpCtx.fill();
+      });
+
+      // CCD Detector Block
+      icpCtx.fillStyle = '#0f172a';
+      icpCtx.strokeStyle = state.activeStage === 4 ? '#22d3ee' : '#38bdf8';
+      icpCtx.lineWidth = 2;
+      drawRoundRect(icpCtx, detectorX - 6, detTop, 18, detH, 4);
+      icpCtx.fill();
+      icpCtx.stroke();
+
+      icpCtx.fillStyle = '#38bdf8';
+      icpCtx.font = '600 10px Inter';
+      icpCtx.fillText('CCD', detectorX + 3, detTop + detH + 15);
+
+      // =========================================================
+      // Particle Animation System (Aerosol Mist & Drain Droplets)
+      // =========================================================
+      if (state.isPlaying) {
+        state.time += dt;
+        state.pumpAngle += dt * (isFault ? 0.8 : 3.2);
+
+        // Spawn aerosol droplets at nebulizer tip
+        const spawnChance = isFault ? 0.18 : 0.75;
+        if (Math.random() < spawnChance) {
+          const isLargeDroplet = Math.random() < 0.45;
+          state.particles.push({
+            x: nebX + 22,
+            y: midY + (Math.random() - 0.5) * 6,
+            vx: 55 + Math.random() * 35,
+            vy: (Math.random() - 0.5) * 45,
+            r: isLargeDroplet ? 3.2 : 1.7,
+            large: isLargeDroplet,
+            stage: 'chamber'
+          });
+        }
+      }
+
+      // Update & draw particles
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        if (state.isPlaying) {
+          if (p.stage === 'chamber') {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            // Large droplets hit chamber wall & fall to waste drain
+            if (p.large && p.x > chamberX - 6) {
+              p.stage = 'drain';
+              p.vx = (chamberX - p.x) * 2;
+              p.vy = 55 + Math.random() * 25;
+            } else if (!p.large && p.x > chamberX + chW / 2) {
+              // Fine droplets exit top/side into torch transfer tube
+              p.stage = 'torch';
+              p.y = midY - 12 + (Math.random() - 0.5) * 3;
+              p.vx = 95;
+              p.vy = 0;
+            }
+          } else if (p.stage === 'drain') {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y > midY + chH / 2 + 38) {
+              state.particles.splice(i, 1);
+              continue;
+            }
+          } else if (p.stage === 'torch') {
+            p.x += p.vx * dt;
+            if (p.x > plasmaStartX + 28) {
+              state.particles.splice(i, 1);
+              continue;
+            }
+          }
+        }
+
+        icpCtx.fillStyle = p.large ? '#818cf8' : sample.liquidColor;
+        icpCtx.beginPath();
+        icpCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        icpCtx.fill();
+      }
+    }
+
+    // --- Live Optical Emission Spectrum Renderer ---
+    function renderSpectrumChart() {
+      const w = spectrumCanvas.clientWidth;
+      const h = spectrumCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const sample = SAMPLES[state.sampleKey];
+      specCtx.fillStyle = '#070b14';
+      specCtx.fillRect(0, 0, w, h);
+
+      // Baseline axis
+      const baseY = h - 22;
+      specCtx.strokeStyle = '#1e293b';
+      specCtx.lineWidth = 1;
+      specCtx.beginPath();
+      specCtx.moveTo(12, baseY);
+      specCtx.lineTo(w - 12, baseY);
+      specCtx.stroke();
+
+      // Wavelength axis labels (200 nm to 350 nm)
+      specCtx.fillStyle = '#64748b';
+      specCtx.font = '10px JetBrains Mono';
+      specCtx.textAlign = 'center';
+      [200, 240, 280, 320, 350].forEach(wl => {
+        const x = 24 + ((wl - 200) / 150) * (w - 48);
+        specCtx.fillText(`${wl}nm`, x, h - 6);
+      });
+
+      // Draw noisy background baseline + Gaussian emission peaks
+      const maxPeakH = baseY - 22;
+      specCtx.beginPath();
+      specCtx.strokeStyle = '#38bdf8';
+      specCtx.lineWidth = 1.5;
+
+      for (let px = 16; px <= w - 16; px += 2) {
+        const wl = 200 + ((px - 24) / (w - 48)) * 150;
+        const noise = (Math.sin(px * 0.7 + state.time * 12) + Math.cos(px * 1.3 - state.time * 9)) * 0.9;
+        let signal = Math.max(0, noise);
+
+        sample.elements.forEach(el => {
+          const dist = wl - el.wavelength;
+          // Normalize height cleanly for visual clarity (log-scaled slightly so 10 ppm & 84 ppm both read clearly)
+          const normAmp = Math.min(1, Math.log10(1 + el.conc) / Math.log10(95));
+          const jitter = 1 + Math.sin(state.time * 14 + el.wavelength) * 0.025;
+          const peakH = normAmp * maxPeakH * jitter;
+          signal += peakH * Math.exp(-(dist * dist) / (2 * 1.35 * 1.35));
+        });
+
+        const py = baseY - signal;
+        if (px === 16) specCtx.moveTo(px, py);
+        else specCtx.lineTo(px, py);
+      }
+      specCtx.stroke();
+
+      // Label peaks
+      sample.elements.forEach(el => {
+        const x = 24 + ((el.wavelength - 200) / 150) * (w - 48);
+        const normAmp = Math.min(1, Math.log10(1 + el.conc) / Math.log10(95));
+        const peakY = baseY - normAmp * maxPeakH;
+
+        specCtx.fillStyle = el.color;
+        specCtx.font = 'bold 10px JetBrains Mono';
+        specCtx.textAlign = 'center';
+        specCtx.fillText(el.symbol, x, Math.max(12, peakY - 5));
+      });
+    }
+
+    // --- Animation Loop ---
+    let lastTimestamp = 0;
+    function animate(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      renderICPSchematic(dt);
+      renderSpectrumChart();
+
+      requestAnimationFrame(animate);
+    }
+
+    // --- Event Listeners ---
+    sampleSelect.addEventListener('change', (e) => {
+      state.sampleKey = e.target.value;
+      updateSampleUI();
+    });
+
+    fixFaultBtn.addEventListener('click', () => {
+      state.sampleKey = 'standard';
+      sampleSelect.value = 'standard';
+      updateSampleUI();
+    });
+
+    playToggleBtn.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Continuous Flow';
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Paused (Inspect)';
+      }
+    });
+
+    prevStageBtn.addEventListener('click', () => selectStage(state.activeStage - 1));
+    nextStageBtn.addEventListener('click', () => selectStage(state.activeStage + 1));
+
+    tabPhysics.addEventListener('click', () => setTab('physics'));
+    tabOperator.addEventListener('click', () => setTab('operator'));
+
+    // Interactive Canvas Click to Select Instrument Module
+    icpCanvas.addEventListener('click', (e) => {
+      const rect = icpCanvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      for (const box of state.hitboxes) {
+        if (
+          clickX >= box.x &&
+          clickX <= box.x + box.w &&
+          clickY >= box.y &&
+          clickY <= box.y + box.h
+        ) {
+          selectStage(box.stage);
+          break;
+        }
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // --- Bootstrap on Window Load ---
+    window.onload = function () {
+      resizeCanvases();
+      selectStage(0);
+      updateSampleUI();
+      requestAnimationFrame(animate);
+    };
+  </script>
+
+</body></html>
