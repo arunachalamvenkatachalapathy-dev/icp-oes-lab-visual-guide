@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHNS/O Elemental Analyzer Simulator | Analytical Lab Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0b101b',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-3{bottom:0.75rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-0{top:0px}.top-3{top:0.75rem}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-2\.5{height:0.625rem}.min-h-\[390px\]{min-height:390px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-2\.5{width:0.625rem}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-500\/60{border-color:rgb(245 158 11 / 0.6)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-teal-500\/20{border-color:rgb(20 184 166 / 0.2)}.border-teal-500\/30{border-color:rgb(20 184 166 / 0.3)}.border-teal-500\/50{border-color:rgb(20 184 166 / 0.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-950\/95{background-color:rgb(69 26 3 / 0.95)}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-orange-500\/10{background-color:rgb(249 115 22 / 0.1)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-925{--tw-bg-opacity:1;background-color:rgb(11 16 27 / var(--tw-bg-opacity, 1))}.bg-slate-925\/90{background-color:rgb(11 16 27 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(7 11 20 / 0.8)}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191 / var(--tw-bg-opacity, 1))}.bg-teal-500\/10{background-color:rgb(20 184 166 / 0.1)}.bg-teal-500\/15{background-color:rgb(20 184 166 / 0.15)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(7 11 20 / 0.6)}.bg-slate-950\/90{background-color:rgb(7 11 20 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-teal-500{--tw-gradient-from:#14b8a6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(20 184 166 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200\/85{color:rgb(253 230 138 / 0.85)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(7 11 20 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-teal-500\/20{--tw-shadow-color:rgb(20 184 166 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-teal-600\/20{--tw-shadow-color:rgb(13 148 136 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-teal-500\/30 *::selection{background-color:rgb(20 184 166 / 0.3)}.selection\:text-teal-200 *::selection{--tw-text-opacity:1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.selection\:bg-teal-500\/30::selection{background-color:rgb(20 184 166 / 0.3)}.selection\:text-teal-200::selection{--tw-text-opacity:1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-500:hover{--tw-bg-opacity:1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/40:hover{background-color:rgb(30 41 59 / 0.4)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[470px\]{min-height:470px}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- Top Header Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-925/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">CHNS/O Elemental Analyzer</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-500/10 text-teal-400 border border-teal-500/20">
+              Flash Combustion &amp; Pyrolysis
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Elemental Composition (C, H, N, S &amp; O) — Temperature-Programmed Desorption &amp; TCD Simulator</p>
+        </div>
+      </div>
+
+      <!-- Mode Toggle, Sample Matrix & Play Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Analytical Mode Switcher -->
+        <div class="flex p-1 bg-slate-900 border border-slate-800 rounded-xl">
+          <button id="modeChnsBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-teal-600 text-white shadow transition cursor-pointer">
+            CHNS Mode (Sn + O₂)
+          </button>
+          <button id="modeOxyBtn" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            Oxygen Mode (Ag + Pyrolysis)
+          </button>
+        </div>
+
+        <!-- Environmental Sample Matrix Selector -->
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+          <label for="sampleSelect" class="text-xs font-medium text-slate-400 whitespace-nowrap">Sample:</label>
+          <select id="sampleSelect" class="bg-transparent text-xs sm:text-sm font-medium text-teal-300 focus:outline-none cursor-pointer">
+            <option value="sulfanilamide" class="bg-slate-900 text-slate-200">Sulfanilamide Cal. Standard (3.12 mg)</option>
+            <option value="sediment" class="bg-slate-900 text-slate-200">River Sediment / Soil (Dried, 4.50 mg)</option>
+            <option value="sludge" class="bg-slate-900 text-slate-200">Wastewater Biosolids / Sludge (2.85 mg)</option>
+            <option value="fault" class="bg-slate-900 text-amber-400">⚠ Fault Mode: Exhausted Cu Tube / Air Leak</option>
+          </select>
+        </div>
+
+        <!-- Play/Pause Toggle -->
+        <button id="playToggleBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white transition shadow-lg shadow-teal-600/20 cursor-pointer">
+          <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+          <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"></path></svg>
+          <span id="playBtnText">Continuous Flow</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-5">
+
+    <!-- Left Column: Interactive Flow Schematic & 5-Stage Timeline (7/12 cols) -->
+    <div class="xl:col-span-7 flex flex-col gap-4">
+
+      <!-- Real-Time Sensor Telemetry Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Furnace Temp</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telFurnace" class="font-mono text-sm sm:text-base font-semibold text-orange-400">1150 °C</span>
+            <span id="telFoilBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-300 font-mono">Sn Foil</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">He Carrier Flow</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telHeFlow" class="font-mono text-sm sm:text-base font-semibold text-cyan-400">200 mL/min</span>
+            <span class="text-[10px] font-mono text-slate-400">99.999%</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Reduction / Trap</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telRedTemp" class="font-mono text-sm sm:text-base font-semibold text-amber-400">850 °C (Cu)</span>
+            <span id="telCuStatus" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Active</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">TCD Detector</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telTcd" class="font-mono text-sm sm:text-base font-semibold text-teal-400">60.0 °C</span>
+            <span id="telTcdMv" class="text-[10px] font-mono text-slate-300">9.4 mV</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flow Schematic Canvas -->
+      <div class="relative bg-slate-925 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex-1 min-h-[390px] sm:min-h-[470px]">
+        <canvas id="chnsCanvas" width="654" height="470"></canvas>
+
+        <!-- Canvas Hint Pill -->
+        <div class="absolute top-3 left-3 pointer-events-none flex items-center gap-2 bg-slate-950/80 backdrop-blur-sm border border-slate-800/80 px-3 py-1.5 rounded-lg text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+          <span>Click any reactor zone or trap column to inspect chemistry &amp; maintenance</span>
+        </div>
+
+        <!-- Fault Alert Banner (Hidden unless Fault Mode active) -->
+        <div id="faultBanner" class="hidden absolute bottom-3 left-3 right-3 bg-amber-950/95 border border-amber-500/60 backdrop-blur-md rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">⚠️</span>
+            <div>
+              <div class="text-xs font-bold text-amber-300">EXHAUSTED COPPER TUBE (100% CuO) + BALL VALVE AIR LEAK!</div>
+              <div class="text-[11px] text-amber-200/85">Unreacted O₂ and atmospheric N₂ breakthrough into TCD → Giant false N₂ peak &amp; rapid TCD filament oxidation!</div>
+            </div>
+          </div>
+          <button id="fixFaultBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition cursor-pointer">
+            Replace Cu &amp; Seal Valve
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Stage Interactive Stepper -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Analytical Flow Pathway (Click Stage to Focus)</span>
+          <div class="flex items-center gap-1.5">
+            <button id="prevStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">← Prev</button>
+            <button id="nextStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">Next →</button>
+          </div>
+        </div>
+        <div id="stageButtons" class="grid grid-cols-2 sm:grid-cols-5 gap-2"><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-teal-500/15 border-teal-500/50 text-teal-300 shadow-sm">
+          <span class="truncate">1. Ball Valve</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">2. Combustion</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">3. Reduction</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">4. TPD Traps</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">5. TCD &amp; Calc</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Operator Manual & Live TCD Chromatogram (5/12 cols) -->
+    <div class="xl:col-span-5 flex flex-col gap-4">
+
+      <!-- Stage Principle & Operator SOP Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="stageBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30">STAGE 01 / 05</span>
+            <span id="stageSubtitle" class="text-xs font-medium text-slate-400">Zero-Blank Sample Introduction</span>
+          </div>
+          <h2 id="stageTitle" class="text-lg sm:text-xl font-bold text-white mt-1.5">Autosampler &amp; 90° Ball Valve He Purge</h2>
+        </div>
+
+        <!-- Tabs: Working Principle vs Operator Daily SOP -->
+        <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800/80">
+          <button id="tabPhysics" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-teal-300 shadow transition cursor-pointer">
+            🧪 Reaction Chemistry
+          </button>
+          <button id="tabOperator" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            🛠️ Operator SOP &amp; Checks
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tabContentPhysics" class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <p>A dried, homogenized sample (2–5 mg) is sealed inside a <strong class="text-white">Tin (Sn) foil capsule</strong> and loaded into the autosampler carousel.</p>
+          <p>The capsule drops into the <strong class="text-teal-300">ball valve</strong>, which rotates 90° and is swept with <strong class="text-cyan-300">Helium (He) carrier gas</strong> to flush out all atmospheric air (78% N₂, 21% O₂, H₂O) before opening to the furnace.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-teal-400 font-semibold">Why Tin (Sn) Foil?</span> When tin enters the oxygen-rich 1150 °C zone, it undergoes an exothermic flash oxidation (<span class="font-mono">Sn + O₂ → SnO₂</span>), momentarily spiking local temperature to <strong class="text-orange-300">~1800 °C</strong> to ensure complete combustion of refractory soils and sludges.
+          </div>
+        </div>
+
+        <div id="tabContentOperator" class="hidden space-y-2.5 text-sm text-slate-300">
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Weigh 2–5 mg on Microbalance</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Use a 6-decimal microbalance (0.001 mg readability). Fold the tin boat tightly with clean tweezers so no air pockets remain trapped inside.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Oven-Dry Soil/Sludge at 105 °C</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Any residual moisture in environmental solids directly inflates the % Hydrogen result—always dry and homogenize samples first.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Inspect Ball Valve O-Rings</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Wipe away stray tin dust and lightly lubricate ball valve seals per SOP; an air leak here causes an immediate high Nitrogen blank.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Live TCD Chromatogram & Elemental Weight % Readout -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex-1 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Live TCD Chromatogram &amp; Weight %</span>
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            </h3>
+            <p id="chromSubtitle" class="text-xs text-slate-400">Sequential elution: N₂ (untrapped) → CO₂ → H₂O → SO₂</p>
+          </div>
+          <span class="font-mono text-[11px] px-2 py-1 rounded bg-slate-950 border border-slate-800 text-teal-300">Daily Factor: 1.004</span>
+        </div>
+
+        <!-- TCD Chromatogram Canvas -->
+        <div class="h-36 w-full bg-slate-950 border border-slate-800/90 rounded-xl overflow-hidden relative">
+          <canvas id="chromCanvas" width="612" height="144"></canvas>
+        </div>
+
+        <!-- Elemental Weight % Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-1.5 px-2">Element</th>
+                <th class="py-1.5 px-2">Eluted Gas</th>
+                <th class="py-1.5 px-2 text-right">Peak Area</th>
+                <th class="py-1.5 px-2 text-right">Weight %</th>
+              </tr>
+            </thead>
+            <tbody id="elementTableBody" class="divide-y divide-slate-800/60 text-xs font-mono">
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-1.5 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#38bdf8; box-shadow: 0 0 8px #38bdf8"></span>
+            <span class="font-bold text-white">N</span>
+            <span class="text-slate-400 font-sans text-[11px]">Nitrogen</span>
+          </td>
+          <td class="py-1.5 px-2 text-slate-300">N₂</td>
+          <td class="py-1.5 px-2 text-right text-cyan-300">14,820</td>
+          <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">
+            16.27 %
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-1.5 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981; box-shadow: 0 0 8px #10b981"></span>
+            <span class="font-bold text-white">C</span>
+            <span class="text-slate-400 font-sans text-[11px]">Carbon</span>
+          </td>
+          <td class="py-1.5 px-2 text-slate-300">CO₂</td>
+          <td class="py-1.5 px-2 text-right text-cyan-300">38,940</td>
+          <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">
+            41.84 %
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-1.5 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#a855f7; box-shadow: 0 0 8px #a855f7"></span>
+            <span class="font-bold text-white">H</span>
+            <span class="text-slate-400 font-sans text-[11px]">Hydrogen</span>
+          </td>
+          <td class="py-1.5 px-2 text-slate-300">H₂O</td>
+          <td class="py-1.5 px-2 text-right text-cyan-300">11,250</td>
+          <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">
+            4.68 %
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-1.5 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b"></span>
+            <span class="font-bold text-white">S</span>
+            <span class="text-slate-400 font-sans text-[11px]">Sulfur</span>
+          </td>
+          <td class="py-1.5 px-2 text-slate-300">SO₂</td>
+          <td class="py-1.5 px-2 text-right text-cyan-300">16,910</td>
+          <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">
+            18.62 %
+          </td>
+        </tr>
+      </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * CHNS/O Elemental Analyzer Interactive Simulator
+     * Models both operational modes from the Elementar/Vario architecture:
+     * 1. CHNS Mode (Flash Combustion at 1150°C with Tin Capsule + O2 pulse -> Cu/Ag reduction -> TPD columns -> TCD)
+     * 2. Oxygen (O) Mode (Pyrolysis at 1100°C with Silver Capsule over Carbon Black -> CO formation -> Dummy Peak + CO Trap -> TCD)
+     */
+
+    const STAGES_CHNS = [
+      {
+        id: 0,
+        shortName: "1. Ball Valve",
+        badge: "STAGE 01 / 05",
+        subtitle: "Zero-Blank Sample Introduction",
+        title: "Autosampler & 90° Ball Valve He Purge",
+        physics: `
+          <p>A dried, homogenized sample (2–5 mg) is sealed inside a <strong class="text-white">Tin (Sn) foil capsule</strong> and loaded into the autosampler carousel.</p>
+          <p>The capsule drops into the <strong class="text-teal-300">ball valve</strong>, which rotates 90° and is swept with <strong class="text-cyan-300">Helium (He) carrier gas</strong> to flush out all atmospheric air (78% N₂, 21% O₂, H₂O) before opening to the furnace.</p>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-teal-400 font-semibold">Why Tin (Sn) Foil?</span> When tin enters the oxygen-rich 1150 °C zone, it undergoes an exothermic flash oxidation (<span class="font-mono">Sn + O₂ → SnO₂</span>), momentarily spiking local temperature to <strong class="text-orange-300">~1800 °C</strong> to ensure complete combustion of refractory soils and sludges.
+          </div>
+        `,
+        operator: [
+          { title: "Weigh 2–5 mg on Microbalance", desc: "Use a 6-decimal microbalance (0.001 mg readability). Fold the tin boat tightly with clean tweezers so no air pockets remain trapped inside." },
+          { title: "Oven-Dry Soil/Sludge at 105 °C", desc: "Any residual moisture in environmental solids directly inflates the % Hydrogen result—always dry and homogenize samples first." },
+          { title: "Inspect Ball Valve O-Rings", desc: "Wipe away stray tin dust and lightly lubricate ball valve seals per SOP; an air leak here causes an immediate high Nitrogen blank." }
+        ]
+      },
+      {
+        id: 1,
+        shortName: "2. Combustion",
+        badge: "STAGE 02 / 05",
+        subtitle: "High-Temperature Flash Oxidation",
+        title: "Combustion Tube (1150 °C) & O₂ Pulse",
+        physics: `
+          <p>As the tin capsule drops into the <strong class="text-orange-400">1150 °C combustion tube</strong> (packed with WO₃/CuO catalyst), a metered pulse of pure <strong class="text-sky-300">Oxygen (O₂)</strong> is injected directly onto the sample.</p>
+          <p>Complete flash combustion converts organic and mineral-bound elements into gaseous oxides:</p>
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-xs text-emerald-300">
+            C → CO₂ &nbsp;|&nbsp; H → H₂O &nbsp;|&nbsp; N → N₂ + NOₓ &nbsp;|&nbsp; S → SO₂ + SO₃
+          </div>
+          <p class="text-xs text-slate-400">Non-combustible mineral ash (silica, tin oxide) collects inside a removable quartz <strong class="text-white">ash finger</strong> so the main catalyst bed stays clean.</p>
+        `,
+        operator: [
+          { title: "Empty Ash Finger Regularly", desc: "After ~100–150 soil/sludge runs, cool/remove the quartz ash finger and dump accumulated SnO₂ and soil ash before it blocks gas flow." },
+          { title: "Check O₂ Dosing Pressure", desc: "Verify pure O₂ (99.995%) regulator pressure; high-carbon sludge samples require a larger O₂ dosing volume to prevent incomplete combustion (soot)." }
+        ]
+      },
+      {
+        id: 2,
+        shortName: "3. Reduction",
+        badge: "STAGE 03 / 05",
+        subtitle: "O₂ Scavenging, NOₓ Reduction & Halogen Trap",
+        title: "Reduction Tube (850 °C Cu + Ag Wool)",
+        physics: `
+          <p>Combustion gases sweep into the <strong class="text-amber-400">850 °C reduction tube</strong> packed with high-purity <strong class="text-orange-300">Copper (Cu) granules</strong> and <strong class="text-slate-200">Silver (Ag) wool</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+            <li><strong class="text-orange-300">O₂ Scavenging:</strong> Metallic Cu binds all excess O₂ (<span class="font-mono">2Cu + O₂ → 2CuO</span>), turning visibly from shiny copper to <strong class="text-slate-400">black CuO</strong>. This protects the hot TCD filaments from burning out.</li>
+            <li><strong class="text-cyan-300">NOₓ &amp; SO₃ Reduction:</strong> Hot Cu reduces nitrogen oxides to elemental <strong class="text-white">N₂</strong> and converts <strong class="text-white">SO₃ → SO₂</strong>.</li>
+            <li><strong class="text-purple-300">Halogen Removal:</strong> Silver wool traps interfering Cl, Br, and I as solid silver halides (<span class="font-mono">AgCl</span>).</li>
+          </ul>
+        `,
+        operator: [
+          { title: "Monitor Copper Color Transition", desc: "Watch the reduction tube through the sight window: as Cu oxidizes to black CuO from top to bottom, replace/regenerate it before the black zone reaches the bottom 2 cm." },
+          { title: "Never Let O₂ Reach the TCD", desc: "If the copper column is 100% exhausted, unreacted O₂ enters the TCD, causing huge baseline drift and destroying the tungsten/rhenium filaments." }
+        ]
+      },
+      {
+        id: 3,
+        shortName: "4. TPD Traps",
+        badge: "STAGE 04 / 05",
+        subtitle: "Temperature-Programmed Desorption",
+        title: "Selective Gas Adsorption Columns",
+        physics: `
+          <p>Instead of a long isothermal GC column, modern CHNS analyzers use <strong class="text-teal-300">Temperature-Programmed Desorption (TPD)</strong> traps for sharp, baseline-separated peaks:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+            <li><strong class="text-sky-300">N₂ (Nitrogen):</strong> Not retained by any trap—passes straight through first to the TCD.</li>
+            <li><strong class="text-emerald-300">CO₂ Trap:</strong> Captures CO₂ at ambient temp; heated to ~110 °C after N₂ elutes to release a sharp CO₂ peak.</li>
+            <li><strong class="text-cyan-300">H₂O Trap:</strong> Captures water vapor; heated to ~150 °C next to release H₂O.</li>
+            <li><strong class="text-amber-300">SO₂ Trap:</strong> Captures sulfur dioxide; heated to ~220 °C last to release SO₂.</li>
+          </ul>
+        `,
+        operator: [
+          { title: "Verify Trap Heating Ramps", desc: "Ensure each adsorption column returns to its cool standby temperature before the next sample drops—hot traps fail to retain CO₂ or H₂O." },
+          { title: "Check Moisture Trap / Sicapent", desc: "When running Nitrogen-only (N) mode, ensure chemical drying tubes are fresh so water vapor does not interfere." }
+        ]
+      },
+      {
+        id: 4,
+        shortName: "5. TCD & Calc",
+        badge: "STAGE 05 / 05",
+        subtitle: "Thermal Conductivity & Weight % Quantification",
+        title: "TCD Detector & Daily Factor Calibration",
+        physics: `
+          <p>The four gases (<span class="font-mono text-xs text-teal-300">N₂ → CO₂ → H₂O → SO₂</span>) enter a thermally stabilized <strong class="text-white">Thermal Conductivity Detector (TCD)</strong> one by one.</p>
+          <p>Helium has a very high thermal conductivity. When an analyte gas displaces Helium in the measuring cell, heat transfer drops, unbalancing a Wheatstone bridge to produce a voltage peak (<span class="font-mono text-xs">mV</span>).</p>
+          <p>Software integrates each peak area and calculates <strong class="text-emerald-300">Weight %</strong> using the exact microbalance sample mass and the <strong class="text-cyan-300">Daily Factor</strong> determined from a certified standard (e.g., Sulfanilamide).</p>
+        `,
+        operator: [
+          { title: "Run Blanks & Daily Factor Standards", desc: "Start every sequence with 2–3 empty tin capsule blanks (to purge system air) followed by 3–4 Sulfanilamide standards to update the Daily Factor." },
+          { title: "Verify C:N Ratio for Environmental Soils", desc: "Check that soil/sediment C/N ratios fall within expected environmental ranges (typically 8:1 to 20:1) as an immediate QA/QC sanity check." }
+        ]
+      }
+    ];
+
+    const STAGES_OXY = [
+      {
+        id: 0,
+        shortName: "1. Ag Capsule",
+        badge: "O-MODE 01 / 05",
+        subtitle: "Oxygen-Free Sample Introduction",
+        title: "Silver (Ag) Foil & He Carrier Purge",
+        physics: `
+          <p>Because CHNS mode injects pure O₂ gas, <strong class="text-amber-300">Oxygen (O) must be measured in a separate pyrolysis run</strong> with zero O₂ supply.</p>
+          <p>The sample is weighed into a <strong class="text-slate-200">Silver (Ag) foil capsule</strong> (never Tin, which forms non-volatile SnO₂ that traps sample oxygen!) and purged thoroughly with <strong class="text-cyan-300">Helium</strong> in the ball valve.</p>
+        `,
+        operator: [
+          { title: "Use Silver (Ag) Capsules Only", desc: "Never use Tin capsules in Oxygen mode—tin oxide retains oxygen and causes severe negative bias." },
+          { title: "Zero Atmospheric Air Leaks", desc: "Even trace air leakage into the ball valve introduces O₂ that reacts with carbon black to create false CO background." }
+        ]
+      },
+      {
+        id: 1,
+        shortName: "2. Pyrolysis",
+        badge: "O-MODE 02 / 05",
+        subtitle: "Boudouard Carbon Black Conversion",
+        title: "Pyrolysis Reactor (~1100 °C Carbon Black)",
+        physics: `
+          <p>In an oxygen-free Helium atmosphere, the sample drops onto a bed of <strong class="text-white">nickelized Carbon Black</strong> heated to <strong class="text-orange-400">1060–1150 °C</strong>.</p>
+          <p>All oxygen in the sample reacts quantitatively with carbon black to form <strong class="text-teal-300">Carbon Monoxide (CO)</strong>:</p>
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-xs text-amber-300">
+            Sample-O + C (excess, &gt;1060 °C) → CO↑
+          </div>
+          <p class="text-xs text-slate-400"><strong class="text-rose-300">Critical Temperature Rule:</strong> If furnace temperature drops below 1000 °C, unwanted CO₂ forms instead of CO (Boudouard equilibrium), ruining accuracy.</p>
+        `,
+        operator: [
+          { title: "Verify Pyrolysis Temp ≥ 1060 °C", desc: "Check furnace setpoint before starting O-mode; insufficient heat shifts equilibrium toward CO₂, under-reporting % Oxygen." },
+          { title: "Monitor Carbon Black Bed Height", desc: "Refill carbon black if the reaction zone depletes after extensive high-oxygen organic runs." }
+        ]
+      },
+      {
+        id: 2,
+        shortName: "3. Gas Clean-Up",
+        badge: "O-MODE 03 / 05",
+        subtitle: "Acid Gas & Sulfur Scrubbing",
+        title: "Alkaline / Acidic Scrubber Trap",
+        physics: `
+          <p>Pyrolysis generates <strong class="text-teal-300">CO</strong> alongside interfering byproducts such as <strong class="text-slate-400">H₂, N₂, CH₄, H₂S, COS, and HCN</strong>.</p>
+          <p>A chemical scrubber trap removes acidic sulfur/nitrogen species (H₂S, HCN, HCl) before the gas stream enters the adsorption column, leaving clean CO, N₂, and H₂.</p>
+        `,
+        operator: [
+          { title: "Check Scrubber Reagent Saturation", desc: "Replace soda-lime / Ascarite scrubber packing if indicator color changes to prevent acidic gases from corroding downstream traps." }
+        ]
+      },
+      {
+        id: 3,
+        shortName: "4. CO Trap",
+        badge: "O-MODE 04 / 05",
+        subtitle: "Dummy Peak Elution & CO Trapping",
+        title: "Molecular Sieve CO Adsorption Trap",
+        physics: `
+          <p>Unretained pyrolysis gases (<strong class="text-slate-400">N₂, H₂, CH₄</strong>) pass straight through the column first, producing an unintegrated <strong class="text-amber-300">"Dummy Peak"</strong> on the chromatogram.</p>
+          <p>Meanwhile, <strong class="text-teal-300">CO</strong> is selectively retained on the molecular sieve trap. Once the dummy peak finishes eluting, the trap heats up to release a pure, sharp <strong class="text-white">CO peak</strong>.</p>
+        `,
+        operator: [
+          { title: "Confirm Dummy Peak Separation", desc: "Verify that the initial dummy peak returns cleanly to baseline before the CO trap heating trigger fires." }
+        ]
+      },
+      {
+        id: 4,
+        shortName: "5. TCD (% O)",
+        badge: "O-MODE 05 / 05",
+        subtitle: "CO Detection & Oxygen Weight %",
+        title: "TCD Measurement of CO Peak",
+        physics: `
+          <p>The desorbed <strong class="text-teal-300">CO peak</strong> enters the TCD cell, generating a voltage peak proportional to the moles of oxygen in the original sample.</p>
+          <p>Software integrates only the second peak (ignoring the earlier dummy peak) and calculates <strong class="text-emerald-300">% Oxygen</strong> using an oxygen calibration standard (such as Benzoic Acid or Sulfanilamide).</p>
+        `,
+        operator: [
+          { title: "Run Benzoic Acid Standard", desc: "Use certified Benzoic Acid (26.20% O) or Sulfanilamide (18.58% O) to verify O-mode daily factor." }
+        ]
+      }
+    ];
+
+    const SAMPLES = {
+      sulfanilamide: {
+        name: "Sulfanilamide Cal. Standard",
+        massMg: 3.12,
+        chns: [
+          { el: "N", name: "Nitrogen", gas: "N₂", color: "#38bdf8", area: 14820, pct: 16.27, rt: 0.18 },
+          { el: "C", name: "Carbon", gas: "CO₂", color: "#10b981", area: 38940, pct: 41.84, rt: 0.42 },
+          { el: "H", name: "Hydrogen", gas: "H₂O", color: "#a855f7", area: 11250, pct: 4.68, rt: 0.65 },
+          { el: "S", name: "Sulfur", gas: "SO₂", color: "#f59e0b", area: 16910, pct: 18.62, rt: 0.86 }
+        ],
+        oxy: [
+          { el: "Dummy", name: "N₂/H₂/CH₄", gas: "Bypass", color: "#64748b", area: 9400, pct: 0.00, rt: 0.25 },
+          { el: "O", name: "Oxygen", gas: "CO", color: "#2dd4bf", area: 17420, pct: 18.58, rt: 0.68 }
+        ],
+        isFault: false
+      },
+      sediment: {
+        name: "River Sediment / Soil (Dried)",
+        massMg: 4.50,
+        chns: [
+          { el: "N", name: "Nitrogen", gas: "N₂", color: "#38bdf8", area: 540, pct: 0.41, rt: 0.18 },
+          { el: "C", name: "Carbon", gas: "CO₂", color: "#10b981", area: 6820, pct: 5.12, rt: 0.42 },
+          { el: "H", name: "Hydrogen", gas: "H₂O", color: "#a855f7", area: 2890, pct: 0.84, rt: 0.65 },
+          { el: "S", name: "Sulfur", gas: "SO₂", color: "#f59e0b", area: 410, pct: 0.31, rt: 0.86 }
+        ],
+        oxy: [
+          { el: "Dummy", name: "N₂/H₂/CH₄", gas: "Bypass", color: "#64748b", area: 2100, pct: 0.00, rt: 0.25 },
+          { el: "O", name: "Oxygen", gas: "CO", color: "#2dd4bf", area: 11200, pct: 8.40, rt: 0.68 }
+        ],
+        isFault: false
+      },
+      sludge: {
+        name: "Wastewater Biosolids / Sludge",
+        massMg: 2.85,
+        chns: [
+          { el: "N", name: "Nitrogen", gas: "N₂", color: "#38bdf8", area: 4320, pct: 5.20, rt: 0.18 },
+          { el: "C", name: "Carbon", gas: "CO₂", color: "#10b981", area: 29850, pct: 35.40, rt: 0.42 },
+          { el: "H", name: "Hydrogen", gas: "H₂O", color: "#a855f7", area: 11890, pct: 5.45, rt: 0.65 },
+          { el: "S", name: "Sulfur", gas: "SO₂", color: "#f59e0b", area: 1420, pct: 1.72, rt: 0.86 }
+        ],
+        oxy: [
+          { el: "Dummy", name: "N₂/H₂/CH₄", gas: "Bypass", color: "#64748b", area: 7850, pct: 0.00, rt: 0.25 },
+          { el: "O", name: "Oxygen", gas: "CO", color: "#2dd4bf", area: 22400, pct: 26.15, rt: 0.68 }
+        ],
+        isFault: false
+      },
+      fault: {
+        name: "Fault: Exhausted Cu + Air Leak",
+        massMg: 3.12,
+        chns: [
+          { el: "N", name: "Nitrogen (+Air/O₂!)", gas: "N₂+O₂", color: "#f43f5e", area: 64900, pct: 71.40, rt: 0.18 },
+          { el: "C", name: "Carbon", gas: "CO₂", color: "#10b981", area: 38100, pct: 40.95, rt: 0.42 },
+          { el: "H", name: "Hydrogen", gas: "H₂O", color: "#a855f7", area: 12100, pct: 5.04, rt: 0.65 },
+          { el: "S", name: "Sulfur", gas: "SO₂", color: "#f59e0b", area: 15800, pct: 17.40, rt: 0.86 }
+        ],
+        oxy: [
+          { el: "Dummy", name: "Air Leak Spike!", gas: "Bypass", color: "#f43f5e", area: 48200, pct: 0.00, rt: 0.25 },
+          { el: "O", name: "Oxygen (+Air!)", gas: "CO", color: "#f43f5e", area: 44900, pct: 47.90, rt: 0.68 }
+        ],
+        isFault: true
+      }
+    };
+
+    // --- State ---
+    const state = {
+      mode: 'chns', // 'chns' | 'oxy'
+      activeStage: 0,
+      isPlaying: true,
+      activeTab: 'physics',
+      sampleKey: 'sulfanilamide',
+      time: 0,
+      gasParticles: [],
+      hitboxes: []
+    };
+
+    // --- DOM Elements ---
+    const chnsCanvas = document.getElementById('chnsCanvas');
+    const ctx = chnsCanvas.getContext('2d');
+    const chromCanvas = document.getElementById('chromCanvas');
+    const cCtx = chromCanvas.getContext('2d');
+
+    const modeChnsBtn = document.getElementById('modeChnsBtn');
+    const modeOxyBtn = document.getElementById('modeOxyBtn');
+    const sampleSelect = document.getElementById('sampleSelect');
+    const playToggleBtn = document.getElementById('playToggleBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playBtnText = document.getElementById('playBtnText');
+    const stageButtonsContainer = document.getElementById('stageButtons');
+    const prevStageBtn = document.getElementById('prevStageBtn');
+    const nextStageBtn = document.getElementById('nextStageBtn');
+    const faultBanner = document.getElementById('faultBanner');
+    const fixFaultBtn = document.getElementById('fixFaultBtn');
+
+    const tabPhysics = document.getElementById('tabPhysics');
+    const tabOperator = document.getElementById('tabOperator');
+    const tabContentPhysics = document.getElementById('tabContentPhysics');
+    const tabContentOperator = document.getElementById('tabContentOperator');
+
+    function getStageList() {
+      return state.mode === 'chns' ? STAGES_CHNS : STAGES_OXY;
+    }
+
+    function renderStageButtons() {
+      const stages = getStageList();
+      stageButtonsContainer.innerHTML = '';
+      stages.forEach((st, idx) => {
+        const isActive = state.activeStage === idx;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer ${
+          isActive
+            ? 'bg-teal-500/15 border-teal-500/50 text-teal-300 shadow-sm'
+            : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${st.shortName}</span>
+          <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-teal-400' : 'bg-slate-700'}"></span>
+        `;
+        btn.addEventListener('click', () => selectStage(idx));
+        stageButtonsContainer.appendChild(btn);
+      });
+    }
+
+    function selectStage(idx) {
+      const stages = getStageList();
+      state.activeStage = (idx + stages.length) % stages.length;
+      const stage = stages[state.activeStage];
+
+      document.getElementById('stageBadge').textContent = stage.badge;
+      document.getElementById('stageSubtitle').textContent = stage.subtitle;
+      document.getElementById('stageTitle').textContent = stage.title;
+      tabContentPhysics.innerHTML = stage.physics;
+
+      tabContentOperator.innerHTML = stage.operator.map(item => `
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">${item.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      renderStageButtons();
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      state.gasParticles = [];
+      if (newMode === 'chns') {
+        modeChnsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-teal-600 text-white shadow transition cursor-pointer';
+        modeOxyBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        document.getElementById('chromSubtitle').textContent = 'Sequential elution: N₂ (untrapped) → CO₂ → H₂O → SO₂';
+      } else {
+        modeOxyBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow transition cursor-pointer';
+        modeChnsBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        document.getElementById('chromSubtitle').textContent = 'Pyrolysis elution: Dummy Peak (N₂/H₂) → Desorbed CO Peak';
+      }
+      selectStage(state.activeStage);
+      updateTelemetryAndTable();
+    }
+
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      if (tabName === 'physics') {
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-teal-300 shadow transition cursor-pointer';
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentPhysics.classList.remove('hidden');
+        tabContentOperator.classList.add('hidden');
+      } else {
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 shadow transition cursor-pointer';
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentOperator.classList.remove('hidden');
+        tabContentPhysics.classList.add('hidden');
+      }
+    }
+
+    function updateTelemetryAndTable() {
+      const sample = SAMPLES[state.sampleKey];
+      const isChns = state.mode === 'chns';
+      const isFault = sample.isFault;
+
+      document.getElementById('telFurnace').textContent = isChns ? '1150 °C' : '1100 °C';
+      document.getElementById('telFoilBadge').textContent = isChns ? 'Sn Foil' : 'Ag Foil';
+      document.getElementById('telRedTemp').textContent = isChns ? '850 °C (Cu)' : 'Scrubber';
+
+      const cuStatusEl = document.getElementById('telCuStatus');
+      if (isFault) {
+        cuStatusEl.textContent = '100% CuO!';
+        cuStatusEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold';
+        faultBanner.classList.remove('hidden');
+      } else {
+        cuStatusEl.textContent = 'Active';
+        cuStatusEl.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400';
+        faultBanner.classList.add('hidden');
+      }
+
+      const rows = isChns ? sample.chns : sample.oxy;
+      const tbody = document.getElementById('elementTableBody');
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-1.5 px-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${r.color}; box-shadow: 0 0 8px ${r.color}"></span>
+            <span class="font-bold text-white">${r.el}</span>
+            <span class="text-slate-400 font-sans text-[11px]">${r.name}</span>
+          </td>
+          <td class="py-1.5 px-2 text-slate-300">${r.gas}</td>
+          <td class="py-1.5 px-2 text-right text-cyan-300">${r.area.toLocaleString()}</td>
+          <td class="py-1.5 px-2 text-right font-semibold ${r.el === 'Dummy' ? 'text-slate-500' : (isFault ? 'text-rose-400' : 'text-emerald-400')}">
+            ${r.el === 'Dummy' ? 'Ignored' : r.pct.toFixed(2) + ' %'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+      const chnsRect = chnsCanvas.parentElement.getBoundingClientRect();
+      chnsCanvas.width = chnsRect.width * dpr;
+      chnsCanvas.height = chnsRect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const chromRect = chromCanvas.parentElement.getBoundingClientRect();
+      chromCanvas.width = chromRect.width * dpr;
+      chromCanvas.height = chromRect.height * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    // --- Main CHNS/O Schematic & Gas Flow Renderer ---
+    function renderCHNSSchematic(dt) {
+      const w = chnsCanvas.clientWidth;
+      const h = chnsCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      if (state.isPlaying) {
+        state.time += dt;
+      }
+
+      const isChns = state.mode === 'chns';
+      const sample = SAMPLES[state.sampleKey];
+      const isFault = sample.isFault;
+
+      // Engineering grid background
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // 5 Horizontal Stage Anchors
+      const padX = Math.max(24, w * 0.04);
+      const usableW = w - padX * 2;
+      const midY = h * 0.52;
+
+      const valveX = padX + usableW * 0.08;
+      const combX = padX + usableW * 0.28;
+      const redX = padX + usableW * 0.49;
+      const trapX = padX + usableW * 0.72;
+      const tcdX = padX + usableW * 0.92;
+
+      // Store click hitboxes
+      state.hitboxes = [
+        { stage: 0, x: valveX - 42, y: midY - 110, w: 84, h: 195 },
+        { stage: 1, x: combX - 46, y: midY - 110, w: 92, h: 215 },
+        { stage: 2, x: redX - 46, y: midY - 110, w: 92, h: 215 },
+        { stage: 3, x: trapX - 65, y: midY - 110, w: 130, h: 215 },
+        { stage: 4, x: tcdX - 38, y: midY - 110, w: 76, h: 215 }
+      ];
+
+      // Highlight active stage box
+      const activeBox = state.hitboxes[state.activeStage];
+      if (activeBox) {
+        ctx.save();
+        drawRoundRect(ctx, activeBox.x, activeBox.y, activeBox.w, activeBox.h, 14);
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.05)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.4)';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // =========================================================
+      // STAGE 1: Autosampler & 90° Rotating Ball Valve
+      // =========================================================
+      // Autosampler carousel top
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      drawRoundRect(ctx, valveX - 28, midY - 96, 56, 22, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 9px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText('AUTOSAMPLER', valveX, midY - 82);
+
+      // Helium Carrier Gas Line entering Ball Valve from left
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(valveX - 42, midY - 46);
+      ctx.lineTo(valveX - 18, midY - 46);
+      ctx.stroke();
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 9px JetBrains Mono';
+      ctx.fillText('He Purge', valveX - 24, midY - 54);
+
+      // Ball Valve Housing & Rotating Core
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = state.activeStage === 0 ? '#2dd4bf' : '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(valveX, midY - 46, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Rotating bore inside ball valve (cycles every 4 seconds)
+      const cycleT = (state.time % 4) / 4;
+      const valveAngle = cycleT < 0.25 ? 0 : (cycleT < 0.5 ? Math.PI / 2 : 0);
+      ctx.save();
+      ctx.translate(valveX, midY - 46);
+      ctx.rotate(valveAngle);
+      ctx.strokeStyle = '#070b14';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.lineTo(0, 16);
+      ctx.stroke();
+
+      // Sample Capsule (Sn or Ag foil pellet)
+      ctx.fillStyle = isChns ? '#cbd5e1' : '#f8fafc';
+      drawRoundRect(ctx, -4, -5, 8, 10, 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10px Inter';
+      ctx.fillText('90° Ball Valve', valveX, midY - 14);
+      ctx.fillStyle = isChns ? '#38bdf8' : '#fbbf24';
+      ctx.font = '500 9px JetBrains Mono';
+      ctx.fillText(isChns ? 'Sn Capsule' : 'Ag Capsule', valveX, midY);
+
+      // Drop chute from Ball Valve -> Combustion Tube
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(valveX + 18, midY - 46);
+      ctx.lineTo(combX, midY - 46);
+      ctx.lineTo(combX, midY - 76);
+      ctx.stroke();
+
+      // =========================================================
+      // STAGE 2: Combustion / Pyrolysis Furnace (1150 °C)
+      // =========================================================
+      const tubeW = 46, tubeH = 148;
+      const tubeTop = midY - 76;
+
+      // Furnace heating jacket glow
+      const furnaceGlow = ctx.createRadialGradient(combX, midY, 8, combX, midY, 55);
+      furnaceGlow.addColorStop(0, isChns ? 'rgba(249, 115, 22, 0.35)' : 'rgba(234, 179, 8, 0.28)');
+      furnaceGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      ctx.fillStyle = furnaceGlow;
+      ctx.fillRect(combX - 55, tubeTop - 10, 110, tubeH + 20);
+
+      // Quartz Tube Body
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = state.activeStage === 1 ? '#2dd4bf' : '#f97316';
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, combX - tubeW / 2, tubeTop, tubeW, tubeH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // O2 Pulse Line (CHNS Mode only)
+      if (isChns) {
+        const o2Pulse = Math.sin(state.time * 4) > 0.2;
+        ctx.strokeStyle = o2Pulse ? '#38bdf8' : '#0284c7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(combX - 42, tubeTop + 22);
+        ctx.lineTo(combX - tubeW / 2, tubeTop + 22);
+        ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 9px JetBrains Mono';
+        ctx.fillText('O₂ Pulse', combX - 36, tubeTop + 14);
+      }
+
+      // Ash Finger (CHNS) or Carbon Black Bed (Oxygen Mode)
+      if (isChns) {
+        // Ash Finger crucible inside upper tube
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        drawRoundRect(ctx, combX - 13, tubeTop + 28, 26, 42, 4);
+        ctx.stroke();
+        // Accumulated grey ash at bottom of finger
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(combX - 11, tubeTop + 56, 22, 12);
+
+        // Flash Combustion Spark
+        const flashR = 8 + Math.sin(state.time * 16) * 3;
+        const flashGrad = ctx.createRadialGradient(combX, tubeTop + 44, 1, combX, tubeTop + 44, flashR);
+        flashGrad.addColorStop(0, '#ffffff');
+        flashGrad.addColorStop(0.5, '#fb923c');
+        flashGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = flashGrad;
+        ctx.beginPath();
+        ctx.arc(combX, tubeTop + 44, flashR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lower WO3 Catalyst packing
+        ctx.fillStyle = 'rgba(234, 179, 8, 0.25)';
+        ctx.fillRect(combX - tubeW / 2 + 3, tubeTop + 82, tubeW - 6, 56);
+        ctx.fillStyle = '#fde047';
+        ctx.font = '600 8px JetBrains Mono';
+        ctx.fillText('WO₃ Cat.', combX, tubeTop + 112);
+      } else {
+        // Carbon Black Bed for Pyrolysis
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(combX - tubeW / 2 + 3, tubeTop + 34, tubeW - 6, 104);
+        // Carbon granules texture
+        ctx.fillStyle = '#475569';
+        for (let gy = tubeTop + 40; gy < tubeTop + 132; gy += 8) {
+          for (let gx = combX - 16; gx <= combX + 16; gx += 8) {
+            ctx.beginPath();
+            ctx.arc(gx + ((gy % 16) ? 2 : -2), gy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 8px JetBrains Mono';
+        ctx.fillText('C-BLACK', combX, tubeTop + 88);
+      }
+
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '600 10px Inter';
+      ctx.fillText(isChns ? 'Combustion' : 'Pyrolysis', combX, tubeTop + tubeH + 14);
+      ctx.font = '500 9px JetBrains Mono';
+      ctx.fillText(isChns ? '1150 °C' : '1100 °C', combX, tubeTop + tubeH + 26);
+
+      // Connecting pipe from bottom of Furnace -> top of Reduction/Scrubber Tube
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(combX, tubeTop + tubeH);
+      ctx.lineTo(combX, tubeTop + tubeH + 34);
+      ctx.lineTo(redX, tubeTop + tubeH + 34);
+      ctx.lineTo(redX, tubeTop);
+      ctx.stroke();
+
+      // =========================================================
+      // STAGE 3: Reduction Tube (850°C Cu + Ag) or Acid Scrubber
+      // =========================================================
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = isFault ? '#f43f5e' : (state.activeStage === 2 ? '#2dd4bf' : '#d97706');
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, redX - tubeW / 2, tubeTop, tubeW, tubeH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      if (isChns) {
+        // Upper Copper Granules (turns black CuO from top down; 100% black in Fault mode!)
+        const oxidizedRatio = isFault ? 1.0 : 0.42;
+        const cuTotalH = 96;
+        const oxH = cuTotalH * oxidizedRatio;
+
+        // Black CuO portion
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(redX - tubeW / 2 + 3, tubeTop + 8, tubeW - 6, oxH);
+        // Active shiny Copper portion
+        if (!isFault) {
+          ctx.fillStyle = 'rgba(217, 119, 6, 0.55)';
+          ctx.fillRect(redX - tubeW / 2 + 3, tubeTop + 8 + oxH, tubeW - 6, cuTotalH - oxH);
+        }
+
+        // Lower Silver Wool Halogen Trap
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.35)';
+        ctx.fillRect(redX - tubeW / 2 + 3, tubeTop + 108, tubeW - 6, 30);
+
+        ctx.fillStyle = isFault ? '#fb7185' : '#fed7aa';
+        ctx.font = '600 8px JetBrains Mono';
+        ctx.fillText(isFault ? 'SPENT CuO' : 'Cu (850°C)', redX, tubeTop + 56);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText('Ag Wool', redX, tubeTop + 126);
+      } else {
+        // Acidic Gas Scrubber in Oxygen Mode
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.2)';
+        ctx.fillRect(redX - tubeW / 2 + 3, tubeTop + 12, tubeW - 6, tubeH - 24);
+        ctx.fillStyle = '#5eead4';
+        ctx.font = '600 8px JetBrains Mono';
+        ctx.fillText('SCRUBBER', redX, tubeTop + 72);
+        ctx.fillText('(H₂S/HCN)', redX, tubeTop + 84);
+      }
+
+      ctx.fillStyle = isFault ? '#fb7185' : '#fbbf24';
+      ctx.font = '600 10px Inter';
+      ctx.fillText(isChns ? 'Reduction' : 'Gas Trap', redX, tubeTop + tubeH + 14);
+      ctx.font = '500 9px JetBrains Mono';
+      ctx.fillText(isChns ? 'Cu + Ag' : 'Clean CO', redX, tubeTop + tubeH + 26);
+
+      // Connecting pipe from Reduction Tube -> TPD Adsorption Columns
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(redX, tubeTop + tubeH);
+      ctx.lineTo(redX, tubeTop + tubeH + 34);
+      ctx.lineTo(trapX - 54, tubeTop + tubeH + 34);
+      ctx.lineTo(trapX - 54, midY);
+      ctx.stroke();
+
+      // =========================================================
+      // STAGE 4: Temperature-Programmed Adsorption Columns (TPD)
+      // =========================================================
+      // Cycle active desorbing trap visually over a 6-second cycle
+      const desorbPhase = Math.floor((state.time % 6) / 1.5); // 0: N2 bypass, 1: CO2 heat, 2: H2O heat, 3: SO2 heat
+
+      if (isChns) {
+        const traps = [
+          { label: 'CO₂ Trap', temp: desorbPhase === 1 ? '110°C 🔥' : '35°C', active: desorbPhase === 1, color: '#10b981', y: midY - 48 },
+          { label: 'H₂O Trap', temp: desorbPhase === 2 ? '150°C 🔥' : '35°C', active: desorbPhase === 2, color: '#a855f7', y: midY },
+          { label: 'SO₂ Trap', temp: desorbPhase === 3 ? '220°C 🔥' : '35°C', active: desorbPhase === 3, color: '#f59e0b', y: midY + 48 }
+        ];
+
+        traps.forEach(tr => {
+          ctx.fillStyle = tr.active ? tr.color + '28' : '#0f172a';
+          ctx.strokeStyle = tr.active ? tr.color : '#475569';
+          ctx.lineWidth = tr.active ? 2.5 : 1.5;
+          drawRoundRect(ctx, trapX - 46, tr.y - 16, 92, 32, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = tr.active ? '#ffffff' : '#cbd5e1';
+          ctx.font = 'bold 9px JetBrains Mono';
+          ctx.fillText(`${tr.label} (${tr.temp})`, trapX, tr.y + 3);
+        });
+
+        // N2 Direct Bypass line at top
+        ctx.strokeStyle = desorbPhase === 0 ? '#38bdf8' : '#334155';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(trapX - 54, midY - 82);
+        ctx.lineTo(trapX + 54, midY - 82);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '600 8px JetBrains Mono';
+        ctx.fillText('N₂ Direct Bypass (No Trap)', trapX, midY - 88);
+      } else {
+        // Oxygen Mode: Dummy Bypass + CO Molecular Sieve Trap
+        const coActive = (state.time % 4) > 2;
+        ctx.strokeStyle = !coActive ? '#94a3b8' : '#334155';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(trapX - 48, midY - 36);
+        ctx.lineTo(trapX + 48, midY - 36);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 8px JetBrains Mono';
+        ctx.fillText('Dummy Bypass (N₂/H₂)', trapX, midY - 43);
+
+        ctx.fillStyle = coActive ? 'rgba(45, 212, 191, 0.25)' : '#0f172a';
+        ctx.strokeStyle = coActive ? '#2dd4bf' : '#475569';
+        ctx.lineWidth = coActive ? 2.5 : 1.5;
+        drawRoundRect(ctx, trapX - 48, midY - 8, 96, 38, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px JetBrains Mono';
+        ctx.fillText(coActive ? 'CO Trap (140°C 🔥)' : 'CO Trap (Hold)', trapX, midY + 14);
+      }
+
+      ctx.fillStyle = '#2dd4bf';
+      ctx.font = '600 10px Inter';
+      ctx.fillText('TPD Columns', trapX, tubeTop + tubeH + 14);
+
+      // Manifold pipe from TPD -> TCD Detector
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(trapX + 48, midY);
+      ctx.lineTo(tcdX - 24, midY);
+      ctx.stroke();
+
+      // =========================================================
+      // STAGE 5: Thermal Conductivity Detector (TCD)
+      // =========================================================
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = state.activeStage === 4 ? '#2dd4bf' : '#38bdf8';
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, tcdX - 24, midY - 44, 48, 88, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Wheatstone bridge filament icon inside TCD
+      ctx.strokeStyle = isFault ? '#f43f5e' : '#38bdf8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(tcdX, midY - 24);
+      ctx.lineTo(tcdX + 12, midY);
+      ctx.lineTo(tcdX, midY + 24);
+      ctx.lineTo(tcdX - 12, midY);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 10px Inter';
+      ctx.fillText('TCD', tcdX, midY + 58);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 8px JetBrains Mono';
+      ctx.fillText('60.0 °C', tcdX, midY + 70);
+
+      // =========================================================
+      // Animated Gas Packets Flowing Through System
+      // =========================================================
+      if (state.isPlaying && Math.random() < 0.32) {
+        const gasTypes = isChns
+          ? [
+              { label: 'N₂', color: '#38bdf8' },
+              { label: 'CO₂', color: '#10b981' },
+              { label: 'H₂O', color: '#a855f7' },
+              { label: 'SO₂', color: '#f59e0b' }
+            ]
+          : [
+              { label: 'CO', color: '#2dd4bf' },
+              { label: 'N₂', color: '#64748b' }
+            ];
+        const chosen = gasTypes[Math.floor(Math.random() * gasTypes.length)];
+        state.gasParticles.push({
+          x: combX,
+          y: tubeTop + 50,
+          progress: 0,
+          color: chosen.color,
+          label: chosen.label
+        });
+      }
+
+      for (let i = state.gasParticles.length - 1; i >= 0; i--) {
+        const p = state.gasParticles[i];
+        if (state.isPlaying) {
+          p.progress += dt * 0.34;
+          if (p.progress >= 1) {
+            state.gasParticles.splice(i, 1);
+            continue;
+          }
+        }
+
+        // Map progress [0..1] along reactor path
+        let px = combX, py = midY;
+        if (p.progress < 0.25) {
+          const f = p.progress / 0.25;
+          px = combX;
+          py = tubeTop + 50 + f * (tubeH - 50);
+        } else if (p.progress < 0.45) {
+          const f = (p.progress - 0.25) / 0.20;
+          px = combX + f * (redX - combX);
+          py = tubeTop + tubeH + 34;
+        } else if (p.progress < 0.70) {
+          const f = (p.progress - 0.45) / 0.25;
+          px = redX;
+          py = tubeTop + f * tubeH;
+        } else {
+          const f = (p.progress - 0.70) / 0.30;
+          px = redX + f * (tcdX - redX);
+          py = midY;
+        }
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // --- Live TCD Chromatogram Renderer ---
+    function renderChromatogram() {
+      const w = chromCanvas.clientWidth;
+      const h = chromCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const sample = SAMPLES[state.sampleKey];
+      const peaks = state.mode === 'chns' ? sample.chns : sample.oxy;
+
+      cCtx.fillStyle = '#070b14';
+      cCtx.fillRect(0, 0, w, h);
+
+      const baseY = h - 22;
+      cCtx.strokeStyle = '#1e293b';
+      cCtx.lineWidth = 1;
+      cCtx.beginPath();
+      cCtx.moveTo(14, baseY);
+      cCtx.lineTo(w - 14, baseY);
+      cCtx.stroke();
+
+      // Time axis labels
+      cCtx.fillStyle = '#64748b';
+      cCtx.font = '9px JetBrains Mono';
+      cCtx.textAlign = 'center';
+      ['0 min', '2 min', '4 min', '6 min', '8 min'].forEach((lbl, idx) => {
+        const x = 24 + (idx / 4) * (w - 48);
+        cCtx.fillText(lbl, x, h - 6);
+      });
+
+      // Draw Chromatogram Trace
+      const maxPeakH = baseY - 22;
+      cCtx.beginPath();
+      cCtx.strokeStyle = sample.isFault ? '#f43f5e' : '#2dd4bf';
+      cCtx.lineWidth = 1.8;
+
+      for (let px = 16; px <= w - 16; px += 2) {
+        const t = (px - 24) / (w - 48);
+        const baselineDrift = sample.isFault ? Math.sin(t * 10 + state.time * 4) * 3 + 4 : 0;
+        let signal = baselineDrift;
+
+        peaks.forEach(pk => {
+          const dist = t - pk.rt;
+          const normAmp = Math.min(1, Math.log10(1 + pk.area) / Math.log10(66000));
+          const pulse = 1 + Math.sin(state.time * 8 + pk.rt * 10) * 0.02;
+          signal += normAmp * maxPeakH * pulse * Math.exp(-(dist * dist) / (2 * 0.024 * 0.024));
+        });
+
+        const py = baseY - Math.max(0, signal);
+        if (px === 16) cCtx.moveTo(px, py);
+        else cCtx.lineTo(px, py);
+      }
+      cCtx.stroke();
+
+      // Label peaks
+      peaks.forEach(pk => {
+        const x = 24 + pk.rt * (w - 48);
+        const normAmp = Math.min(1, Math.log10(1 + pk.area) / Math.log10(66000));
+        const peakY = baseY - normAmp * maxPeakH;
+
+        cCtx.fillStyle = pk.color;
+        cCtx.font = 'bold 10px JetBrains Mono';
+        cCtx.textAlign = 'center';
+        cCtx.fillText(pk.gas, x, Math.max(12, peakY - 5));
+      });
+
+      // Update live TCD mV readout
+      const scanPos = (state.time * 0.16) % 1;
+      let curMv = sample.isFault ? 4.2 : 0.1;
+      peaks.forEach(pk => {
+        const d = scanPos - pk.rt;
+        curMv += (pk.area / 1200) * Math.exp(-(d * d) / (2 * 0.03 * 0.03));
+      });
+      document.getElementById('telTcdMv').textContent = `${curMv.toFixed(1)} mV`;
+    }
+
+    // --- Animation Loop ---
+    let lastTs = 0;
+    function animate(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      renderCHNSSchematic(dt);
+      renderChromatogram();
+
+      requestAnimationFrame(animate);
+    }
+
+    // --- Event Listeners ---
+    modeChnsBtn.addEventListener('click', () => setMode('chns'));
+    modeOxyBtn.addEventListener('click', () => setMode('oxy'));
+
+    sampleSelect.addEventListener('change', (e) => {
+      state.sampleKey = e.target.value;
+      updateTelemetryAndTable();
+    });
+
+    fixFaultBtn.addEventListener('click', () => {
+      state.sampleKey = 'sulfanilamide';
+      sampleSelect.value = 'sulfanilamide';
+      updateTelemetryAndTable();
+    });
+
+    playToggleBtn.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Continuous Flow';
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Paused (Inspect)';
+      }
+    });
+
+    prevStageBtn.addEventListener('click', () => selectStage(state.activeStage - 1));
+    nextStageBtn.addEventListener('click', () => selectStage(state.activeStage + 1));
+
+    tabPhysics.addEventListener('click', () => setTab('physics'));
+    tabOperator.addEventListener('click', () => setTab('operator'));
+
+    chnsCanvas.addEventListener('click', (e) => {
+      const rect = chnsCanvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+      for (const box of state.hitboxes) {
+        if (clickX >= box.x && clickX <= box.x + box.w && clickY >= box.y && clickY <= box.y + box.h) {
+          selectStage(box.stage);
+          break;
+        }
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // --- Bootstrap ---
+    window.onload = function () {
+      resizeCanvases();
+      selectStage(0);
+      updateTelemetryAndTable();
+      requestAnimationFrame(animate);
+    };
+  </script>
+
+</body></html>
