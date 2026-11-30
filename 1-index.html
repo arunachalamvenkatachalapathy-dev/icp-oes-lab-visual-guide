@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Instruments Visual Guide: ICP-OES, Microwave Digestion, CHNS, LC-MS/MS</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--ink:#e8eaf0;--mut:#9aa3b2;--a:#6c8cff;--b:#35d49a;--c:#ffb454;--d:#ff6b8b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:40px 20px 24px;max-width:960px;margin:auto}h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px)}
+header p{color:var(--mut);margin:0}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{padding:8px 14px;border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;border:1px solid #2a2f3a}
+main{max-width:960px;margin:auto;padding:0 20px 60px}
+section{background:var(--card);border-radius:18px;padding:24px;margin:22px 0;border-top:4px solid var(--col)}
+section h2{margin:0 0 4px}.tag{color:var(--col);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sum{background:#10131a;border-left:4px solid var(--col);padding:12px 16px;border-radius:8px;margin:14px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.step{flex:1 1 140px;background:#10131a;border:1px solid #2a2f3a;border-radius:12px;padding:12px;position:relative;animation:pulse 6s infinite;animation-delay:calc(var(--i)*1s)}
+.step b{display:block;color:var(--col);font-size:13px}.step span{font-size:14px;color:var(--mut)}
+@keyframes pulse{0%,16%{border-color:var(--col);box-shadow:0 0 14px -2px var(--col)}24%,100%{border-color:#2a2f3a;box-shadow:none}}
+h3{margin:18px 0 6px;font-size:15px;color:var(--ink)}ul{margin:0;padding-left:20px;color:#cdd2dc}li{margin:3px 0}
+.warn{color:var(--d)}footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
+</style></head><body>
+<header><h1>Lab Instruments Visual Guide</h1>
+<p>Four instruments from the IITM Instrument Operator interview prep. Each one: how the sample travels, a short summary, and what an operator checks.</p>
+<nav><a href="#icp">1 ICP-OES</a><a href="#mw">2 Microwave Digestion</a><a href="#chns">3 CHNS Analyzer</a><a href="#lcms">4 LC-MS/MS</a></nav></header>
+<main>
+
+<section id="icp" style="--col:var(--a)"><div class="tag">Instrument 1</div><h2>ICP-OES</h2>
+<div class="flow">
+<div class="step" style="--i:0"><b>1 Nebulizer</b><span>Turns the liquid sample into a fine mist.</span></div>
+<div class="step" style="--i:1"><b>2 Spray chamber</b><span>Only the finest droplets go on; waste drains out.</span></div>
+<div class="step" style="--i:2"><b>3 Torch and argon plasma</b><span>Very hot plasma excites the metal atoms.</span></div>
+<div class="step" style="--i:3"><b>4 Optics and grating</b><span>Splits the emitted light by wavelength.</span></div>
+<div class="step" style="--i:4"><b>5 CCD detector</b><span>Brightness at each wavelength gives concentration.</span></div></div>
+<div class="sum"><b>Summary:</b> ICP-OES measures metals in a digested sample. Each element glows at its own wavelength in the argon plasma, and how bright it glows tells you how much is there.</div>
+<h3>Operator checks</h3><ul><li>Argon pressure and supply, pump tubing tension, waste drain flowing, optics purge gas.</li><li>Compare a calibration standard with digested soil, sludge or wastewater samples.</li><li class="warn">Fault: clogged nebulizer from salt. Backpressure rises and emission peaks drop.</li></ul></section>
+
+<section id="mw" style="--col:var(--b)"><div class="tag">Instrument 2</div><h2>Microwave Digestion</h2>
+<div class="flow">
+<div class="step" style="--i:0"><b>1 Base load</b><span>Load the PTFE liner and rack.</span></div>
+<div class="step" style="--i:1"><b>2 Weighing</b><span>Weigh sample into loose-capped vials, plus a blank (BLK).</span></div>
+<div class="step" style="--i:2"><b>3 Acid dosing</b><span>Add HNO3, HCl, H2O2 as the method needs.</span></div>
+<div class="step" style="--i:3"><b>4 N2 pre-pressure</b><span>Chamber pressurized with nitrogen (40 bar).</span></div>
+<div class="step" style="--i:4"><b>5 Digestion</b><span>Microwaves heat the acid; solids dissolve.</span></div>
+<div class="step" style="--i:5"><b>6 Cool and dilute</b><span>Cool down, then dilute to volume.</span></div></div>
+<div class="sum"><b>Summary:</b> Microwave digestion dissolves solid samples in acid under heat and pressure, so metals end up in a clear solution that ICP-OES can read.</div>
+<h3>Recipes compared</h3><ul><li>Soil or sediment: EPA 3051A.</li><li>Wastewater sludge: high organic content, use less sample.</li><li>Surface water: EPA 3015A.</li><li class="warn">Fault: sample over 1.0 g of organics causes a pressure spike, the relief vent opens and the digest stays turbid.</li></ul></section>
+
+<section id="chns" style="--col:var(--c)"><div class="tag">Instrument 3</div><h2>CHNS/O Elemental Analyzer</h2>
+<div class="flow">
+<div class="step" style="--i:0"><b>1 Ball valve</b><span>Drops the tin capsule with sample in.</span></div>
+<div class="step" style="--i:1"><b>2 Combustion</b><span>Flash combustion at about 1150 C with oxygen.</span></div>
+<div class="step" style="--i:2"><b>3 Reduction</b><span>Copper removes extra O2 and turns NOx into N2.</span></div>
+<div class="step" style="--i:3"><b>4 Traps (TPD)</b><span>CO2, H2O and SO2 release one after another.</span></div>
+<div class="step" style="--i:4"><b>5 TCD and calculation</b><span>Detector peaks give % C, H, N, S.</span></div></div>
+<div class="sum"><b>Summary:</b> The CHNS analyzer burns a small sample and reports percent carbon, hydrogen, nitrogen and sulphur. Oxygen mode uses a silver capsule and pyrolysis instead.</div>
+<h3>Operator checks</h3><ul><li>Silver wool captures halogens.</li><li>In O-mode a dummy peak appears and is not integrated.</li><li class="warn">Fault: copper tube turns fully black (CuO) or air leaks past the ball valve. You get a false N2 peak and risk to the detector filaments.</li></ul></section>
+
+<section id="lcms" style="--col:var(--d)"><div class="tag">Instrument 4</div><h2>LC-MS and LC-MS/MS</h2>
+<div class="flow">
+<div class="step" style="--i:0"><b>1 LC column</b><span>Separates compounds; each leaves at its own retention time.</span></div>
+<div class="step" style="--i:1"><b>2 ESI source</b><span>Solvent evaporates; molecules become ions.</span></div>
+<div class="step" style="--i:2"><b>3 Q1 filter</b><span>Lets only the target parent ion through.</span></div>
+<div class="step" style="--i:3"><b>4 q2 collision cell</b><span>Gas breaks the ion into fragments.</span></div>
+<div class="step" style="--i:4"><b>5 Q3 and detector</b><span>Picks fragments; counts them (MRM).</span></div></div>
+<div class="sum"><b>Summary:</b> LC-MS/MS separates organic pollutants such as pesticides and drugs, then confirms each by its parent-to-fragment mass pair. It works at trace (ng/L) levels, even in dirty wastewater.</div>
+<h3>Operator checks</h3><ul><li>Filter samples at 0.22 micron. Use SPE to clean and concentrate.</li><li>LC-MS grade solvents and volatile buffers only (formic acid, ammonium formate).</li><li>Daily: purge pump lines, check backpressure, nitrogen supply, vacuum pump oil.</li><li class="warn">Fault: phosphate buffer or a clogged column spikes pressure and crusts the spray needle.</li></ul></section>
+</main><footer>Study notes built from the user's own Gemini "ICP-OES Prep Guide" chat. Static page.</footer></body></html>
