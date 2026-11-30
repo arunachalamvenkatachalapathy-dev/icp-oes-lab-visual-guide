@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LC-MS/MS Triple Quadrupole Simulator | IITM Environmental Lab Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0b101b',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-3{bottom:0.75rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-0{top:0px}.top-3{top:0.75rem}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.max-h-\[230px\]{max-height:230px}.min-h-\[400px\]{min-height:400px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.max-w-\[1640px\]{max-width:1640px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-rose-500\/70{border-color:rgb(244 63 94 / 0.7)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-indigo-500\/60{border-color:rgb(99 102 241 / 0.6)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.bg-indigo-500\/15{background-color:rgb(99 102 241 / 0.15)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-950\/95{background-color:rgb(76 5 25 / 0.95)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/85{background-color:rgb(15 23 42 / 0.85)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-925{--tw-bg-opacity:1;background-color:rgb(11 16 27 / var(--tw-bg-opacity, 1))}.bg-slate-925\/95{background-color:rgb(11 16 27 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(7 11 20 / 0.85)}.bg-transparent{background-color:transparent}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(7 11 20 / 0.6)}.bg-slate-950\/80{background-color:rgb(7 11 20 / 0.8)}.bg-slate-950\/90{background-color:rgb(7 11 20 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-rose-200\/90{color:rgb(254 205 211 / 0.9)}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/25{--tw-shadow-color:rgb(99 102 241 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-indigo-500\/30 *::selection{background-color:rgb(99 102 241 / 0.3)}.selection\:text-indigo-200 *::selection{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.selection\:bg-indigo-500\/30::selection{background-color:rgb(99 102 241 / 0.3)}.selection\:text-indigo-200::selection{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-400:hover{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/40:hover{background-color:rgb(30 41 59 / 0.4)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:min-h-\[480px\]{min-height:480px}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Header Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-925/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">LC-MS/MS Triple Quadrupole Simulator</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              UHPLC – ESI – QqQ
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Trace Organic Micropollutant Separation, Electrospray Ionization &amp; MRM Fragmentation</p>
+        </div>
+      </div>
+
+      <!-- Controls: Mode Toggle, Matrix/Fault Selector, Inject & Play/Pause -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Analytical Mode Toggle -->
+        <div class="flex p-1 bg-slate-900 border border-slate-800 rounded-xl">
+          <button id="modeScanBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            LC-MS Scan Mode
+          </button>
+          <button id="modeMrmBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow transition cursor-pointer">
+            LC-MS/MS MRM Mode
+          </button>
+        </div>
+
+        <!-- Matrix / Fault Selector -->
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+          <label for="matrixSelect" class="text-xs font-medium text-slate-400 whitespace-nowrap">Sample Matrix:</label>
+          <select id="matrixSelect" class="bg-transparent text-xs sm:text-sm font-medium text-indigo-300 focus:outline-none cursor-pointer">
+            <option value="standard" class="bg-slate-900 text-slate-200">Clean Calibration Standard (10 µg/L)</option>
+            <option value="wastewater" class="bg-slate-900 text-slate-200">Wastewater Effluent (PPCPs / Pesticides)</option>
+            <option value="pfas" class="bg-slate-900 text-slate-200">PFAS in Surface Water (ESI⁻ Mode)</option>
+            <option value="fault" class="bg-slate-900 text-rose-400">⚠ Fault Mode: Non-Volatile Buffer / Clogged Column</option>
+          </select>
+        </div>
+
+        <!-- Inject Sample Pulse Button -->
+        <button id="injectBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg shadow-emerald-600/20 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          <span>Inject Sample</span>
+        </button>
+
+        <!-- Play / Pause Toggle -->
+        <button id="playToggleBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer">
+          <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+          <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"></path></svg>
+          <span id="playBtnText">Pause</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-5">
+
+    <!-- Left Section: Telemetry + Interactive 6-Stage Canvas + Stepper (7/12 cols) -->
+    <div class="xl:col-span-7 flex flex-col gap-4">
+
+      <!-- Real-Time Instrument Telemetry Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-900/85 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">UHPLC Backpressure</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telPressure" class="font-mono text-sm sm:text-base font-semibold text-cyan-400">448 bar</span>
+            <span id="telPressBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-mono">0.40 mL/min</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/85 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">ESI Source &amp; Gas</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telEsi" class="font-mono text-sm sm:text-base font-semibold text-amber-400">+3.5 kV / 350°C</span>
+            <span id="telPolarityBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono">ESI+</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/85 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">High Vacuum (MS)</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telVacuum" class="font-mono text-sm sm:text-base font-semibold text-emerald-400">1.8e-5 Torr</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Turbo OK</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/85 border border-slate-800/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Active MRM Transition</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="telTransition" class="font-mono text-sm sm:text-base font-semibold text-purple-400">216.1 → 174.0</span>
+            <span id="telCeBadge" class="text-[10px] font-mono text-slate-400">CE 18 eV</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Instrument Flow Canvas -->
+      <div class="relative bg-slate-925 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex-1 min-h-[400px] sm:min-h-[480px]">
+        <canvas id="lcmsCanvas" width="654" height="480"></canvas>
+
+        <!-- Color Legend Overlay (Top Right) -->
+        <div class="absolute top-3 right-3 pointer-events-none bg-slate-950/85 backdrop-blur-sm border border-slate-800/90 px-3 py-2 rounded-xl text-[11px] space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>
+            <span class="text-slate-300">Target Precursor Ion (<span class="font-mono">[M+H]⁺</span>)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+            <span class="text-slate-300">Matrix Interferent (Rejected in Q1)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+            <span class="text-slate-300">Quantifier Product Ion (Q3 → Det)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span class="text-slate-300">Qualifier Fragment (Filtered in Q3)</span>
+          </div>
+        </div>
+
+        <!-- Canvas Hint Overlay (Top Left) -->
+        <div class="absolute top-3 left-3 pointer-events-none flex items-center gap-2 bg-slate-950/85 backdrop-blur-sm border border-slate-800/80 px-3 py-1.5 rounded-lg text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+          <span>Click any module (Pump → Column → ESI → Q1 → q2 → Q3)</span>
+        </div>
+
+        <!-- Fault Banner (Hidden unless Fault Mode is active) -->
+        <div id="faultBanner" class="hidden absolute bottom-3 left-3 right-3 bg-rose-950/95 border border-rose-500/70 backdrop-blur-md rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🚨</span>
+            <div>
+              <div class="text-xs font-bold text-rose-300">OVERPRESSURE (980 BAR) &amp; SALT CRUSTING ON ESI CONE!</div>
+              <div class="text-[11px] text-rose-200/90">Non-volatile phosphate buffer + unfiltered particulate clogged C18 inlet frit and crystallized on ESI spray needle → Severe ion suppression!</div>
+            </div>
+          </div>
+          <button id="fixFaultBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold text-xs transition cursor-pointer">
+            Flush &amp; Switch to LC-MS Buffer
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Stage Interactive Stepper Bar -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">LC-MS/MS Analytical Pathway (Click Stage to Inspect)</span>
+          <div class="flex items-center gap-1.5">
+            <button id="prevStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">← Prev</button>
+            <button id="nextStageBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">Next →</button>
+          </div>
+        </div>
+        <div id="stageButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-indigo-500/15 border-indigo-500/60 text-indigo-300 shadow-sm">
+          <span class="truncate">1. Pump &amp; Inj</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">2. C18 Column</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">3. ESI Source</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">4. Q1 Filter</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">5. q2 Collision</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button><button class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700">
+          <span class="truncate">6. Q3 &amp; Detector</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </button></div>
+      </div>
+    </div>
+
+    <!-- Right Section: Operator Inspector & Live TIC/MRM + MS/MS Spectrum (5/12 cols) -->
+    <div class="xl:col-span-5 flex flex-col gap-4">
+
+      <!-- Stage Principle & Operator Maintenance Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-3.5 shadow-xl">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="stageBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">STAGE 01 / 06</span>
+            <span id="stageSubtitle" class="text-xs font-medium text-slate-400">Gradient Solvent Delivery &amp; Sample Loop</span>
+          </div>
+          <h2 id="stageTitle" class="text-lg sm:text-xl font-bold text-white mt-1.5">Binary UHPLC Pump &amp; Autosampler</h2>
+        </div>
+
+        <!-- Tabs: Working Principle vs Operator SOP & Maintenance -->
+        <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800/80">
+          <button id="tabPhysics" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-indigo-300 shadow transition cursor-pointer">
+            🔬 Working Principle
+          </button>
+          <button id="tabOperator" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">
+            🛠️ Operator SOP &amp; Maintenance
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tabContentPhysics" class="space-y-2.5 text-sm text-slate-300 leading-relaxed max-h-[230px] overflow-y-auto pr-1">
+          <p>A <strong class="text-white">binary high-pressure pump</strong> blends two solvents in a programmed gradient: <strong class="text-cyan-300">Mobile Phase A</strong> (Water + 0.1% Formic Acid) and <strong class="text-indigo-300">Mobile Phase B</strong> (Methanol or Acetonitrile + 0.1% Formic Acid).</p>
+          <p>The <strong class="text-emerald-300">autosampler</strong> draws a precise volume (2–10 µL) of filtered sample into a stainless-steel loop and switches a 6-port rotary valve to inject the plug into the high-pressure flow stream (~350–600 bar).</p>
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-amber-400 font-semibold">Why Volatile Modifiers Only?</span> Formic acid and ammonium formate evaporate cleanly in the ESI source. Non-volatile buffers (phosphate, borate, SDS) precipitate inside the source and ruin MS sensitivity.
+          </div>
+        </div>
+
+        <div id="tabContentOperator" class="hidden space-y-2 text-sm text-slate-300 max-h-[230px] overflow-y-auto pr-1">
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Filter All Samples Through 0.22 µm</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Always filter water/wastewater extracts with 0.22 µm PTFE or Nylon syringe filters before capping LC vials—particles permanently plug 1.7–2.6 µm UHPLC frits.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Use Fresh LC-MS Grade Solvents</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Prepare fresh aqueous mobile phase A every 3–4 days to prevent bacterial growth and sodium/potassium adduct background.</div>
+          </div>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Purge Pump Lines &amp; Check Pressure Ripple</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">Purge channels A &amp; B at startup to clear air bubbles; monitor pressure ripple (&lt;2 bar fluctuation indicates healthy check valves).</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Dual Live Data Readouts: TIC/MRM Chromatogram + MS/MS Product Ion Spectrum -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="chromHeader" class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Live MRM Extracted Ion Chromatogram &amp; MS/MS Spectrum</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            </h3>
+            <p id="chromSubheader" class="text-xs text-slate-400">High-selectivity Q1→Q3 transitions suppress wastewater matrix noise</p>
+          </div>
+          <span id="detectorBadge" class="font-mono text-[11px] px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-300">MRM Transition</span>
+        </div>
+
+        <!-- Top Mini Canvas: Retention Time Chromatogram -->
+        <div class="h-32 w-full bg-slate-950 border border-slate-800/90 rounded-xl overflow-hidden relative">
+          <canvas id="chromCanvas" width="620" height="128"></canvas>
+        </div>
+
+        <!-- Bottom Mini Canvas: Mass Spectrum (m/z) -->
+        <div class="h-32 w-full bg-slate-950 border border-slate-800/90 rounded-xl overflow-hidden relative">
+          <canvas id="msCanvas" width="620" height="128"></canvas>
+        </div>
+
+        <!-- Quantitation & MRM Transition Summary Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-1.5 px-2">Target Pollutant</th>
+                <th class="py-1.5 px-2">RT</th>
+                <th class="py-1.5 px-2">MRM (Q1 → Q3)</th>
+                <th class="py-1.5 px-2 text-right">Conc. (µg/L)</th>
+              </tr>
+            </thead>
+            <tbody id="analyteTableBody" class="divide-y divide-slate-800/60 text-xs font-mono">
+          <tr data-idx="0" class="cursor-pointer transition hover:bg-slate-800/40">
+            <td class="py-1.5 px-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full inline-block" style="background:#38bdf8"></span>
+              <span class="font-sans font-semibold text-slate-300">Caffeine (PPCP Marker)</span>
+            </td>
+            <td class="py-1.5 px-2 text-slate-400">1.85m</td>
+            <td class="py-1.5 px-2 text-indigo-300">195.1 → 138.0</td>
+            <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">4.85</td>
+          </tr>
+        
+          <tr data-idx="1" class="cursor-pointer transition bg-indigo-500/15">
+            <td class="py-1.5 px-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full inline-block" style="background:#10b981"></span>
+              <span class="font-sans font-semibold text-white">Atrazine (Herbicide)</span>
+            </td>
+            <td class="py-1.5 px-2 text-slate-400">3.40m</td>
+            <td class="py-1.5 px-2 text-indigo-300">216.1 → 174.0</td>
+            <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">1.42</td>
+          </tr>
+        
+          <tr data-idx="2" class="cursor-pointer transition hover:bg-slate-800/40">
+            <td class="py-1.5 px-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full inline-block" style="background:#a855f7"></span>
+              <span class="font-sans font-semibold text-slate-300">Diclofenac (NSAID)</span>
+            </td>
+            <td class="py-1.5 px-2 text-slate-400">5.15m</td>
+            <td class="py-1.5 px-2 text-indigo-300">296.0 → 214.0</td>
+            <td class="py-1.5 px-2 text-right font-semibold text-emerald-400">3.18</td>
+          </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * LC-MS/MS Triple Quadrupole Analytical Instrument Simulator
+     * Models all 6 integrated stages:
+     * 1. Binary UHPLC Pump & Autosampler (Gradient Elution + Loop Injection)
+     * 2. UHPLC C18 Column (Reverse-Phase Hydrophobic Separation by Retention Time)
+     * 3. Electrospray Ionization (ESI) Source (Taylor Cone + Heated N2 Desolvation)
+     * 4. Q1 First Quadrupole Mass Filter (Precursor m/z Isolation, Matrix Rejection)
+     * 5. q2 Collision Cell (CID Fragmentation with N2 Collision Gas)
+     * 6. Q3 Mass Filter & Electron Multiplier Detector (Product m/z Filtering & MRM Peak)
+     */
+
+    const STAGES = [
+      {
+        id: 0,
+        shortName: "1. Pump & Inj",
+        badge: "STAGE 01 / 06",
+        subtitle: "Gradient Solvent Delivery & Sample Loop",
+        title: "Binary UHPLC Pump & Autosampler",
+        physics: `
+          <p>A <strong class="text-white">binary high-pressure pump</strong> blends two solvents in a programmed gradient: <strong class="text-cyan-300">Mobile Phase A</strong> (Water + 0.1% Formic Acid) and <strong class="text-indigo-300">Mobile Phase B</strong> (Methanol or Acetonitrile + 0.1% Formic Acid).</p>
+          <p>The <strong class="text-emerald-300">autosampler</strong> draws a precise volume (2–10 µL) of filtered sample into a stainless-steel loop and switches a 6-port rotary valve to inject the plug into the high-pressure flow stream (~350–600 bar).</p>
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300">
+            <span class="text-amber-400 font-semibold">Why Volatile Modifiers Only?</span> Formic acid and ammonium formate evaporate cleanly in the ESI source. Non-volatile buffers (phosphate, borate, SDS) precipitate inside the source and ruin MS sensitivity.
+          </div>
+        `,
+        operator: [
+          { title: "Filter All Samples Through 0.22 µm", desc: "Always filter water/wastewater extracts with 0.22 µm PTFE or Nylon syringe filters before capping LC vials—particles permanently plug 1.7–2.6 µm UHPLC frits." },
+          { title: "Use Fresh LC-MS Grade Solvents", desc: "Prepare fresh aqueous mobile phase A every 3–4 days to prevent bacterial growth and sodium/potassium adduct background." },
+          { title: "Purge Pump Lines & Check Pressure Ripple", desc: "Purge channels A & B at startup to clear air bubbles; monitor pressure ripple (<2 bar fluctuation indicates healthy check valves)." }
+        ]
+      },
+      {
+        id: 1,
+        shortName: "2. C18 Column",
+        badge: "STAGE 02 / 06",
+        subtitle: "Reversed-Phase Chromatographic Separation",
+        title: "UHPLC C18 Analytical Column",
+        physics: `
+          <p>The sample plug enters a thermostatted column (typically 35–40 °C) packed with sub-2 µm <strong class="text-cyan-300">octadecylsilane (C18)</strong> hydrophobic particles.</p>
+          <p>Polar matrix salts elute first at the dead time (<span class="font-mono text-xs">t₀</span>), while organic pollutants partition between the non-polar C18 stationary phase and the increasingly organic mobile phase gradient.</p>
+          <p>Compounds elute sequentially at distinct <strong class="text-emerald-300">Retention Times (RT)</strong>, separating target analytes from co-eluting wastewater organic matter that causes <strong class="text-rose-300">ion suppression</strong>.</p>
+        `,
+        operator: [
+          { title: "Install a Guard Column", desc: "Always place a disposable C18 guard cartridge ahead of the analytical column when running dirty wastewater or sludge SPE extracts." },
+          { title: "Track Backpressure Trends", desc: "A gradual pressure rise (>15% above baseline) signals inlet frit fouling—reverse-flush if permitted by column vendor or replace guard." },
+          { title: "Equilibrate Column Before Sequence", desc: "Flush with at least 10 column volumes of starting mobile phase composition so Retention Times do not drift on the first injection." }
+        ]
+      },
+      {
+        id: 2,
+        shortName: "3. ESI Source",
+        badge: "STAGE 03 / 06",
+        subtitle: "Atmospheric Pressure Electrospray Ionization",
+        title: "ESI Spray Needle & Heated N₂ Desolvation",
+        physics: `
+          <p>Column eluent passes through a metal capillary held at <strong class="text-amber-400">±3.0 to 4.5 kV</strong>, nebulized by coaxial <strong class="text-cyan-300">Nitrogen gas</strong> into a fine spray of charged droplets (a <strong class="text-white">Taylor cone</strong>).</p>
+          <p>Hot <strong class="text-orange-300">N₂ desolvation gas (300–500 °C)</strong> evaporates solvent molecules. As droplets shrink, Coulombic repulsion exceeds surface tension, ejecting gas-phase <strong class="text-cyan-300">[M+H]⁺</strong> (positive mode) or <strong class="text-purple-300">[M−H]⁻</strong> (negative mode, e.g., PFAS) ions into the MS sampling cone.</p>
+        `,
+        operator: [
+          { title: "Clean ESI Cone & Spray Shield Daily", desc: "Wipe the sample cone and ion block with 50:50 Methanol:Water lint-free swabs after running wastewater batches to remove salt/organic deposits." },
+          { title: "Verify Nitrogen Generator Purity & Flow", desc: "Check N₂ desolvation gas flow (600–1000 L/h) and exhaust trap level—blocked source exhaust causes spray instability." },
+          { title: "Prevent Carryover with Needle Wash", desc: "Set strong needle wash (e.g., MeOH:ACN:IPA:H₂O + 0.1% FA) between injections, especially for sticky hydrophobic pesticides or PFAS." }
+        ]
+      },
+      {
+        id: 3,
+        shortName: "4. Q1 Filter",
+        badge: "STAGE 04 / 06",
+        subtitle: "Precursor Ion m/z Isolation",
+        title: "Q1 First Quadrupole Mass Filter",
+        physics: `
+          <p>Ions enter the high-vacuum <strong class="text-white">Q1 quadrupole</strong>—four parallel hyperbolic metal rods driven by combined <strong class="text-cyan-300">RF (radio frequency)</strong> and <strong class="text-indigo-300">DC</strong> voltages.</p>
+          <p>In <strong class="text-emerald-300">MRM Mode</strong>, Q1 is tuned to pass <em>only</em> the exact <span class="font-mono text-xs text-cyan-300">m/z</span> of your target precursor ion (e.g., Atrazine <span class="font-mono text-xs">[M+H]⁺ = 216.1</span>). All co-eluting wastewater matrix ions (red particles) develop unstable trajectories and collide harmlessly with the rods.</p>
+        `,
+        operator: [
+          { title: "Check High-Vacuum Turbo Gauges", desc: "Confirm analyzer vacuum is ~10⁻⁵ Torr before switching on high voltages; air leaks degrade mass resolution and arc electronics." },
+          { title: "Verify Mass Calibration & Resolution", desc: "Run the vendor tuning solution (e.g., PPG or tuning mix) weekly to confirm unit mass resolution (0.7 Da FWHM) across m/z 50–1500." }
+        ]
+      },
+      {
+        id: 4,
+        shortName: "5. q2 Collision",
+        badge: "STAGE 05 / 06",
+        subtitle: "Collision-Induced Dissociation (CID)",
+        title: "q2 RF-Only Collision Cell",
+        physics: `
+          <p>The isolated precursor ion accelerates into the <strong class="text-purple-300">q2 collision cell</strong> pressurized with inert <strong class="text-sky-300">Nitrogen or Argon collision gas</strong> (~2–4 mTorr).</p>
+          <p>Controlled by the compound-specific <strong class="text-amber-300">Collision Energy (CE, in eV)</strong>, energetic collisions convert kinetic energy into internal vibrational energy, cleaving specific chemical bonds to yield reproducible <strong class="text-emerald-300">product (fragment) ions</strong>.</p>
+        `,
+        operator: [
+          { title: "Verify Collision Gas Supply", desc: "Ensure ultra-high-purity N₂ or Ar collision gas is flowing at method setpoint—zero collision gas results in zero MRM fragment signal." },
+          { title: "Optimize Collision Energy (CE)", desc: "Too low CE leaves unfragmented precursor; too high CE shatters the analyte into non-specific low-mass fragments." }
+        ]
+      },
+      {
+        id: 5,
+        shortName: "6. Q3 & Detector",
+        badge: "STAGE 06 / 06",
+        subtitle: "Product Ion Selection & Quantification",
+        title: "Q3 Mass Filter & Electron Multiplier",
+        physics: `
+          <p>Fragment ions exit q2 into <strong class="text-white">Q3 (Second Quadrupole)</strong>, which filters for two specific product ions per analyte:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+            <li><strong class="text-emerald-300">Quantifier Transition</strong> (most intense fragment, e.g., <span class="font-mono">216.1 → 174.0</span>) for concentration calculation.</li>
+            <li><strong class="text-amber-300">Qualifier Transition</strong> (secondary fragment, e.g., <span class="font-mono">216.1 → 104.0</span>) to verify the <strong class="text-white">Ion Ratio (±20%)</strong> and prevent false positives.</li>
+          </ul>
+          <p class="text-xs text-slate-400">Filtered ions strike a <strong class="text-cyan-300">conversion dynode &amp; electron multiplier</strong>, generating a clean MRM chromatogram peak down to <strong class="text-emerald-300">ng/L (ppt)</strong> levels.</p>
+        `,
+        operator: [
+          { title: "Check Quantifier/Qualifier Ion Ratio", desc: "In real wastewater samples, always confirm the qualifier/quantifier peak area ratio matches calibration standards within ±20% (EU/EPA criteria)." },
+          { title: "Use Isotopically Labeled Internal Standards", desc: "Spike deuterated/¹³C analogs (e.g., Atrazine-d₅, ¹³C₄-PFOA) prior to extraction to automatically correct for matrix ion suppression." }
+        ]
+      }
+    ];
+
+    const MATRICES = {
+      standard: {
+        name: "Clean Calibration Standard (10 µg/L)",
+        pressure: "425 bar",
+        flow: "0.40 mL/min",
+        esiText: "+3.5 kV / 350°C",
+        polarity: "ESI+",
+        matrixNoiseLevel: 0.08,
+        signalMultiplier: 1.0,
+        isFault: false,
+        analytes: [
+          { name: "Caffeine (Stimulant)", rt: 1.85, rtNorm: 0.24, q1: 195.1, q3Quant: 138.0, q3Qual: 110.0, ce: 20, conc: 10.00, color: "#38bdf8" },
+          { name: "Atrazine (Herbicide)", rt: 3.40, rtNorm: 0.52, q1: 216.1, q3Quant: 174.0, q3Qual: 104.0, ce: 18, conc: 10.00, color: "#10b981" },
+          { name: "Diclofenac (NSAID)", rt: 5.15, rtNorm: 0.80, q1: 296.0, q3Quant: 214.0, q3Qual: 250.0, ce: 22, conc: 10.00, color: "#a855f7" }
+        ]
+      },
+      wastewater: {
+        name: "Wastewater Effluent (PPCPs / Pesticides)",
+        pressure: "448 bar",
+        flow: "0.40 mL/min",
+        esiText: "+3.5 kV / 350°C",
+        polarity: "ESI+",
+        matrixNoiseLevel: 0.85,
+        signalMultiplier: 0.92,
+        isFault: false,
+        analytes: [
+          { name: "Caffeine (PPCP Marker)", rt: 1.85, rtNorm: 0.24, q1: 195.1, q3Quant: 138.0, q3Qual: 110.0, ce: 20, conc: 4.85, color: "#38bdf8" },
+          { name: "Atrazine (Herbicide)", rt: 3.40, rtNorm: 0.52, q1: 216.1, q3Quant: 174.0, q3Qual: 104.0, ce: 18, conc: 1.42, color: "#10b981" },
+          { name: "Diclofenac (NSAID)", rt: 5.15, rtNorm: 0.80, q1: 296.0, q3Quant: 214.0, q3Qual: 250.0, ce: 22, conc: 3.18, color: "#a855f7" }
+        ]
+      },
+      pfas: {
+        name: "PFAS in Surface Water (ESI⁻ Mode)",
+        pressure: "435 bar",
+        flow: "0.35 mL/min",
+        esiText: "-2.8 kV / 300°C",
+        polarity: "ESI−",
+        matrixNoiseLevel: 0.35,
+        signalMultiplier: 1.0,
+        isFault: false,
+        analytes: [
+          { name: "PFBA (Short-chain)", rt: 2.10, rtNorm: 0.26, q1: 213.0, q3Quant: 169.0, q3Qual: 119.0, ce: 11, conc: 0.25, color: "#38bdf8" },
+          { name: "PFOA (Legacy PFAS)", rt: 4.10, rtNorm: 0.56, q1: 413.0, q3Quant: 369.0, q3Qual: 169.0, ce: 12, conc: 0.68, color: "#10b981" },
+          { name: "PFOS (Sulfonate)", rt: 5.45, rtNorm: 0.82, q1: 499.0, q3Quant: 80.0, q3Qual: 99.0, ce: 45, conc: 0.92, color: "#a855f7" }
+        ]
+      },
+      fault: {
+        name: "Fault: Non-Volatile Buffer / Clogged Column",
+        pressure: "980 bar!",
+        flow: "0.14 mL/min",
+        esiText: "+3.5 kV (ARCING!)",
+        polarity: "SALTED",
+        matrixNoiseLevel: 0.95,
+        signalMultiplier: 0.14,
+        isFault: true,
+        analytes: [
+          { name: "Caffeine (Suppressed)", rt: 2.65, rtNorm: 0.34, q1: 195.1, q3Quant: 138.0, q3Qual: 110.0, ce: 20, conc: 0.62, color: "#f43f5e" },
+          { name: "Atrazine (Suppressed)", rt: 4.50, rtNorm: 0.64, q1: 216.1, q3Quant: 174.0, q3Qual: 104.0, ce: 18, conc: 0.18, color: "#f43f5e" },
+          { name: "Diclofenac (Suppressed)", rt: 6.10, rtNorm: 0.88, q1: 296.0, q3Quant: 214.0, q3Qual: 250.0, ce: 22, conc: 0.39, color: "#f43f5e" }
+        ]
+      }
+    };
+
+    // --- State ---
+    const state = {
+      mode: 'mrm', // 'scan' | 'mrm'
+      activeStage: 0,
+      isPlaying: true,
+      activeTab: 'physics',
+      matrixKey: 'wastewater',
+      selectedAnalyteIdx: 1, // Default focus on Atrazine / PFOA
+      time: 0,
+      ions: [],
+      injectPulseTime: 0,
+      hitboxes: []
+    };
+
+    // --- DOM References ---
+    const lcmsCanvas = document.getElementById('lcmsCanvas');
+    const ctx = lcmsCanvas.getContext('2d');
+    const chromCanvas = document.getElementById('chromCanvas');
+    const cCtx = chromCanvas.getContext('2d');
+    const msCanvas = document.getElementById('msCanvas');
+    const mCtx = msCanvas.getContext('2d');
+
+    const modeScanBtn = document.getElementById('modeScanBtn');
+    const modeMrmBtn = document.getElementById('modeMrmBtn');
+    const matrixSelect = document.getElementById('matrixSelect');
+    const injectBtn = document.getElementById('injectBtn');
+    const playToggleBtn = document.getElementById('playToggleBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playBtnText = document.getElementById('playBtnText');
+    const stageButtonsContainer = document.getElementById('stageButtons');
+    const prevStageBtn = document.getElementById('prevStageBtn');
+    const nextStageBtn = document.getElementById('nextStageBtn');
+    const faultBanner = document.getElementById('faultBanner');
+    const fixFaultBtn = document.getElementById('fixFaultBtn');
+
+    const tabPhysics = document.getElementById('tabPhysics');
+    const tabOperator = document.getElementById('tabOperator');
+    const tabContentPhysics = document.getElementById('tabContentPhysics');
+    const tabContentOperator = document.getElementById('tabContentOperator');
+
+    // --- Render Stage Stepper Buttons ---
+    function renderStageButtons() {
+      stageButtonsContainer.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const isActive = state.activeStage === idx;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition flex items-center justify-between border cursor-pointer ${
+          isActive
+            ? 'bg-indigo-500/15 border-indigo-500/60 text-indigo-300 shadow-sm'
+            : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${st.shortName}</span>
+          <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-indigo-400' : 'bg-slate-700'}"></span>
+        `;
+        btn.addEventListener('click', () => selectStage(idx));
+        stageButtonsContainer.appendChild(btn);
+      });
+    }
+
+    function selectStage(idx) {
+      state.activeStage = (idx + STAGES.length) % STAGES.length;
+      const stage = STAGES[state.activeStage];
+
+      document.getElementById('stageBadge').textContent = stage.badge;
+      document.getElementById('stageSubtitle').textContent = stage.subtitle;
+      document.getElementById('stageTitle').textContent = stage.title;
+      tabContentPhysics.innerHTML = stage.physics;
+
+      tabContentOperator.innerHTML = stage.operator.map(item => `
+        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5">
+          <span class="mt-0.5 text-emerald-400 font-bold text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold text-white">${item.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      renderStageButtons();
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      if (newMode === 'mrm') {
+        modeMrmBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow transition cursor-pointer';
+        modeScanBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        document.getElementById('chromHeader').firstElementChild.textContent = 'Live MRM Chromatogram & MS/MS Product Ion Spectrum';
+        document.getElementById('chromSubheader').textContent = 'Q1→Q3 transitions eliminate wastewater matrix background';
+        document.getElementById('detectorBadge').textContent = 'MRM Transition';
+      } else {
+        modeScanBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow transition cursor-pointer';
+        modeMrmBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        document.getElementById('chromHeader').firstElementChild.textContent = 'Full-Scan TIC Chromatogram & Q1 Precursor Spectrum';
+        document.getElementById('chromSubheader').textContent = 'No CID fragmentation — heavy matrix background in wastewater';
+        document.getElementById('detectorBadge').textContent = 'Q1 Full Scan';
+      }
+      updateTelemetryAndTable();
+    }
+
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      if (tabName === 'physics') {
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-indigo-300 shadow transition cursor-pointer';
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentPhysics.classList.remove('hidden');
+        tabContentOperator.classList.add('hidden');
+      } else {
+        tabOperator.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 shadow transition cursor-pointer';
+        tabPhysics.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+        tabContentOperator.classList.remove('hidden');
+        tabContentPhysics.classList.add('hidden');
+      }
+    }
+
+    function updateTelemetryAndTable() {
+      const mat = MATRICES[state.matrixKey];
+      const activeAnalyte = mat.analytes[state.selectedAnalyteIdx];
+
+      const pressEl = document.getElementById('telPressure');
+      const pressBadge = document.getElementById('telPressBadge');
+      pressEl.textContent = mat.pressure;
+      pressBadge.textContent = mat.flow;
+
+      document.getElementById('telEsi').textContent = mat.esiText;
+      document.getElementById('telPolarityBadge').textContent = mat.polarity;
+      document.getElementById('telTransition').textContent = state.mode === 'mrm'
+        ? `${activeAnalyte.q1.toFixed(1)} → ${activeAnalyte.q3Quant.toFixed(1)}`
+        : `m/z 100–600`;
+      document.getElementById('telCeBadge').textContent = state.mode === 'mrm' ? `CE ${activeAnalyte.ce} eV` : 'Scan';
+
+      if (mat.isFault) {
+        pressEl.className = 'font-mono text-sm sm:text-base font-semibold text-rose-400';
+        pressBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold';
+        faultBanner.classList.remove('hidden');
+      } else {
+        pressEl.className = 'font-mono text-sm sm:text-base font-semibold text-cyan-400';
+        pressBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-mono';
+        faultBanner.classList.add('hidden');
+      }
+
+      const tbody = document.getElementById('analyteTableBody');
+      tbody.innerHTML = mat.analytes.map((a, idx) => {
+        const isSel = idx === state.selectedAnalyteIdx;
+        return `
+          <tr data-idx="${idx}" class="cursor-pointer transition ${isSel ? 'bg-indigo-500/15' : 'hover:bg-slate-800/40'}">
+            <td class="py-1.5 px-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full inline-block" style="background:${a.color}"></span>
+              <span class="font-sans font-semibold ${isSel ? 'text-white' : 'text-slate-300'}">${a.name}</span>
+            </td>
+            <td class="py-1.5 px-2 text-slate-400">${a.rt.toFixed(2)}m</td>
+            <td class="py-1.5 px-2 text-indigo-300">${a.q1.toFixed(1)} → ${a.q3Quant.toFixed(1)}</td>
+            <td class="py-1.5 px-2 text-right font-semibold ${mat.isFault ? 'text-rose-400' : 'text-emerald-400'}">${a.conc.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr').forEach(row => {
+        row.addEventListener('click', () => {
+          state.selectedAnalyteIdx = parseInt(row.getAttribute('data-idx'), 10);
+          updateTelemetryAndTable();
+        });
+      });
+    }
+
+    function triggerSampleInjection() {
+      state.injectPulseTime = 1.0;
+      const mat = MATRICES[state.matrixKey];
+      // Spawn a burst of analyte bands at the column inlet
+      mat.analytes.forEach((a, idx) => {
+        for (let k = 0; k < 4; k++) {
+          state.ions.push({
+            type: 'target',
+            analyteIdx: idx,
+            color: a.color,
+            speed: 0.24 - idx * 0.045, // Separates by retention time in C18 column!
+            progress: 0.08 + k * 0.005,
+            yOffset: (Math.random() - 0.5) * 10,
+            rejected: false,
+            fragmented: false,
+            isQuantifier: k % 2 === 0
+          });
+        }
+      });
+      // Spawn matrix interferents
+      const matrixCount = Math.ceil(mat.matrixNoiseLevel * 10);
+      for (let m = 0; m < matrixCount; m++) {
+        state.ions.push({
+          type: 'matrix',
+          color: '#f43f5e',
+          speed: 0.14 + Math.random() * 0.12,
+          progress: 0.08 + Math.random() * 0.04,
+          yOffset: (Math.random() - 0.5) * 14,
+          rejected: false,
+          rejectY: (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 12)
+        });
+      }
+    }
+
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+      [lcmsCanvas, chromCanvas, msCanvas].forEach(c => {
+        const rect = c.parentElement.getBoundingClientRect();
+        c.width = rect.width * dpr;
+        c.height = rect.height * dpr;
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    // --- Main 6-Stage LC-MS/MS Animated Schematic ---
+    function renderLCMSSchematic(dt) {
+      const w = lcmsCanvas.clientWidth;
+      const h = lcmsCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      if (state.isPlaying) {
+        state.time += dt;
+        if (state.injectPulseTime > 0) {
+          state.injectPulseTime = Math.max(0, state.injectPulseTime - dt * 1.5);
+        }
+      }
+
+      const mat = MATRICES[state.matrixKey];
+      const isMrm = state.mode === 'mrm';
+      const isFault = mat.isFault;
+
+      // Engineering grid background
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // 6 Module Horizontal Coordinates
+      const padX = Math.max(20, w * 0.03);
+      const usableW = w - padX * 2;
+      const midY = h * 0.56;
+
+      const pumpX = padX + usableW * 0.07;
+      const colX = padX + usableW * 0.24;
+      const esiX = padX + usableW * 0.42;
+      const q1X = padX + usableW * 0.60;
+      const q2X = padX + usableW * 0.76;
+      const q3X = padX + usableW * 0.90;
+      const detX = padX + usableW * 0.98;
+
+      // Store click hitboxes for all 6 stages
+      state.hitboxes = [
+        { stage: 0, x: pumpX - 42, y: midY - 105, w: 84, h: 195 },
+        { stage: 1, x: colX - 52, y: midY - 105, w: 104, h: 195 },
+        { stage: 2, x: esiX - 50, y: midY - 105, w: 100, h: 195 },
+        { stage: 3, x: q1X - 46, y: midY - 105, w: 92, h: 195 },
+        { stage: 4, x: q2X - 42, y: midY - 105, w: 84, h: 195 },
+        { stage: 5, x: q3X - 42, y: midY - 105, w: 96, h: 195 }
+      ];
+
+      // Active stage halo
+      const activeBox = state.hitboxes[state.activeStage];
+      if (activeBox) {
+        ctx.save();
+        drawRoundRect(ctx, activeBox.x, activeBox.y, activeBox.w, activeBox.h, 14);
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.07)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // =========================================================
+      // STAGE 1: Binary Pump (A/B) & Autosampler Injection Valve
+      // =========================================================
+      // Solvent Bottles A & B
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, pumpX - 30, midY - 88, 24, 34, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.fillRect(pumpX - 28, midY - 72, 20, 16);
+
+      ctx.strokeStyle = '#818cf8';
+      drawRoundRect(ctx, pumpX + 2, midY - 88, 24, 34, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(129, 140, 248, 0.35)';
+      ctx.fillRect(pumpX + 4, midY - 72, 20, 16);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 8px JetBrains Mono';
+      ctx.textAlign = 'center';
+      ctx.fillText('A:H₂O', pumpX - 18, midY - 93);
+      ctx.fillText('B:MeOH', pumpX + 14, midY - 93);
+
+      // Binary Pump Block
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = state.activeStage === 0 ? '#818cf8' : '#475569';
+      ctx.lineWidth = 2;
+      drawRoundRect(ctx, pumpX - 28, midY - 42, 52, 34, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 9px Inter';
+      ctx.fillText('UHPLC Pump', pumpX - 2, midY - 22);
+
+      // 6-Port Injection Valve Circle
+      const injPulse = state.injectPulseTime > 0 ? 4 : 0;
+      ctx.fillStyle = state.injectPulseTime > 0 ? '#10b981' : '#0f172a';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pumpX - 2, midY + 18, 13 + injPulse, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8px JetBrains Mono';
+      ctx.fillText('INJ', pumpX - 2, midY + 21);
+
+      // Tubing Pump -> Inj -> Column
+      ctx.strokeStyle = isFault ? '#f43f5e' : '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(pumpX - 2, midY - 8);
+      ctx.lineTo(pumpX - 2, midY + 5);
+      ctx.moveTo(pumpX + 11, midY + 18);
+      ctx.lineTo(colX - 44, midY + 18);
+      ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10px Inter';
+      ctx.fillText('Pump & Valve', pumpX - 2, midY + 52);
+
+      // =========================================================
+      // STAGE 2: UHPLC C18 Analytical Column
+      // =========================================================
+      const colW = 84, colH = 26;
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = isFault ? '#f43f5e' : (state.activeStage === 1 ? '#818cf8' : '#38bdf8');
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, colX - colW / 2, midY + 5, colW, colH, 6);
+      ctx.fill(); ctx.stroke();
+
+      // C18 Silica Stationary Phase Packing Dots
+      ctx.fillStyle = isFault ? 'rgba(244, 63, 94, 0.35)' : 'rgba(56, 189, 248, 0.25)';
+      for (let cx = colX - colW / 2 + 8; cx <= colX + colW / 2 - 8; cx += 7) {
+        for (let cy = midY + 11; cy <= midY + 25; cy += 7) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 10px Inter';
+      ctx.fillText('C18 Column', colX, midY + 46);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 8px JetBrains Mono';
+      ctx.fillText('1.7 µm | 40°C', colX, midY + 58);
+
+      // Capillary from Column -> ESI Needle
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(colX + colW / 2, midY + 18);
+      ctx.lineTo(esiX - 36, midY + 18);
+      ctx.stroke();
+
+      // =========================================================
+      // STAGE 3: Electrospray Ionization (ESI) Source (Atmospheric)
+      // =========================================================
+      // ESI Chamber Housing
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+      ctx.strokeStyle = state.activeStage === 2 ? '#818cf8' : '#475569';
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, esiX - 42, midY - 46, 84, 112, 12);
+      ctx.fill(); ctx.stroke();
+
+      // ESI Metal Capillary Needle
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.moveTo(esiX - 36, midY + 14);
+      ctx.lineTo(esiX - 14, midY + 17);
+      ctx.lineTo(esiX - 14, midY + 19);
+      ctx.lineTo(esiX - 36, midY + 22);
+      ctx.closePath();
+      ctx.fill();
+
+      // Heated N2 Desolvation Gas Arrows (from top)
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(esiX + 4, midY - 40);
+      ctx.lineTo(esiX + 4, midY + 6);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fb923c';
+      ctx.font = 'bold 8px JetBrains Mono';
+      ctx.fillText('Hot N₂ (350°C)', esiX + 4, midY - 28);
+
+      // Electrospray Plume Cone (Taylor Cone -> Gas Ions)
+      const plumeGrad = ctx.createLinearGradient(esiX - 14, midY + 18, esiX + 34, midY + 18);
+      plumeGrad.addColorStop(0, isFault ? 'rgba(244, 63, 94, 0.55)' : 'rgba(251, 191, 36, 0.5)');
+      plumeGrad.addColorStop(1, 'rgba(56, 189, 248, 0.05)');
+      ctx.fillStyle = plumeGrad;
+      ctx.beginPath();
+      ctx.moveTo(esiX - 14, midY + 18);
+      ctx.lineTo(esiX + 34, midY - 6);
+      ctx.lineTo(esiX + 34, midY + 42);
+      ctx.closePath();
+      ctx.fill();
+
+      // MS Sampling Cone Orifice (Atmospheric -> High Vacuum boundary)
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(esiX + 36, midY - 36, 5, 48);
+      ctx.fillRect(esiX + 36, midY + 24, 5, 36);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 10px Inter';
+      ctx.fillText('ESI Source', esiX, midY + 78);
+
+      // =========================================================
+      // HIGH-VACUUM MASS ANALYZER HOUSING (Q1 -> q2 -> Q3 -> Det)
+      // =========================================================
+      const vacLeft = esiX + 44;
+      const vacW = detX - vacLeft + 10;
+      ctx.fillStyle = 'rgba(11, 16, 27, 0.8)';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, vacLeft, midY - 52, vacW, 124, 12);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 8px JetBrains Mono';
+      ctx.fillText('HIGH VACUUM ANALYZER (~10⁻⁵ Torr)', vacLeft + vacW / 2, midY - 40);
+
+      // =========================================================
+      // STAGE 4: Q1 First Quadrupole Mass Filter
+      // =========================================================
+      const rodW = 66, rodH = 8;
+      // Top & Bottom Q1 Hyperbolic Rods
+      ctx.fillStyle = state.activeStage === 3 ? '#38bdf8' : '#475569';
+      drawRoundRect(ctx, q1X - rodW / 2, midY - 12, rodW, rodH, 3);
+      ctx.fill();
+      drawRoundRect(ctx, q1X - rodW / 2, midY + 40, rodW, rodH, 3);
+      ctx.fill();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 10px Inter';
+      ctx.fillText('Q1 Filter', q1X, midY + 62);
+      ctx.font = '500 8px JetBrains Mono';
+      ctx.fillText(isMrm ? `m/z ${mat.analytes[state.selectedAnalyteIdx].q1.toFixed(1)}` : 'Full Scan', q1X, midY - 18);
+
+      // =========================================================
+      // STAGE 5: q2 Collision Cell (CID)
+      // =========================================================
+      const cellW = 60, cellH = 44;
+      ctx.fillStyle = isMrm ? 'rgba(168, 85, 247, 0.14)' : 'rgba(30, 41, 59, 0.35)';
+      ctx.strokeStyle = isMrm ? '#a855f7' : '#475569';
+      ctx.lineWidth = 1.8;
+      drawRoundRect(ctx, q2X - cellW / 2, midY - 4, cellW, cellH, 8);
+      ctx.fill(); ctx.stroke();
+
+      // Collision Gas N2 dots inside q2
+      if (isMrm) {
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.55)';
+        for (let gx = q2X - 20; gx <= q2X + 20; gx += 13) {
+          for (let gy = midY + 6; gy <= midY + 30; gy += 12) {
+            ctx.beginPath();
+            ctx.arc(gx + Math.sin(state.time * 5 + gy) * 2, gy, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      ctx.fillStyle = isMrm ? '#c084fc' : '#64748b';
+      ctx.font = 'bold 10px Inter';
+      ctx.fillText('q2 Cell', q2X, midY + 62);
+      ctx.font = '500 8px JetBrains Mono';
+      ctx.fillText(isMrm ? 'CID + N₂' : 'RF Pass', q2X, midY - 10);
+
+      // =========================================================
+      // STAGE 6: Q3 Second Quadrupole & Electron Multiplier Detector
+      // =========================================================
+      ctx.fillStyle = state.activeStage === 5 ? '#10b981' : '#475569';
+      drawRoundRect(ctx, q3X - rodW / 2, midY - 12, rodW, rodH, 3);
+      ctx.fill();
+      drawRoundRect(ctx, q3X - rodW / 2, midY + 40, rodW, rodH, 3);
+      ctx.fill();
+
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 10px Inter';
+      ctx.fillText('Q3 Filter', q3X, midY + 62);
+      ctx.font = '500 8px JetBrains Mono';
+      ctx.fillText(isMrm ? `m/z ${mat.analytes[state.selectedAnalyteIdx].q3Quant.toFixed(1)}` : 'RF Pass', q3X, midY - 18);
+
+      // Electron Multiplier Horn Detector
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(detX - 10, midY + 6);
+      ctx.lineTo(detX + 6, midY - 4);
+      ctx.lineTo(detX + 6, midY + 40);
+      ctx.lineTo(detX - 10, midY + 30);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 9px Inter';
+      ctx.fillText('EM Det', detX - 2, midY + 54);
+
+      // =========================================================
+      // Continuous Ion & Packet Flow Animation
+      // =========================================================
+      if (state.isPlaying) {
+        // Periodic continuous stream of ions
+        if (Math.random() < (isFault ? 0.12 : 0.35)) {
+          const isTarget = Math.random() > (mat.matrixNoiseLevel * 0.55);
+          if (isTarget) {
+            const aIdx = Math.floor(Math.random() * mat.analytes.length);
+            state.ions.push({
+              type: 'target',
+              analyteIdx: aIdx,
+              color: mat.analytes[aIdx].color,
+              speed: 0.22 - aIdx * 0.035,
+              progress: 0.06,
+              yOffset: (Math.random() - 0.5) * 8,
+              rejected: false,
+              fragmented: false,
+              isQuantifier: Math.random() > 0.35
+            });
+          } else {
+            state.ions.push({
+              type: 'matrix',
+              color: '#f43f5e',
+              speed: 0.18 + Math.random() * 0.06,
+              progress: 0.06,
+              yOffset: (Math.random() - 0.5) * 10,
+              rejected: false,
+              rejectY: (Math.random() > 0.5 ? 1 : -1) * 24
+            });
+          }
+        }
+      }
+
+      // Update & render each ion particle along the x-axis from Pump -> Detector
+      const startX = pumpX + 12;
+      const endX = detX - 8;
+      const spanX = endX - startX;
+
+      for (let i = state.ions.length - 1; i >= 0; i--) {
+        const p = state.ions[i];
+        if (state.isPlaying) {
+          p.progress += p.speed * dt;
+        }
+
+        const px = startX + p.progress * spanX;
+        let py = midY + 18 + p.yOffset * 0.4;
+
+        // ESI Spray spreading between esiX-14 and esiX+36
+        if (px > esiX - 14 && px < esiX + 36) {
+          const sprayFrac = (px - (esiX - 14)) / 50;
+          py = midY + 18 + p.yOffset * (1 + sprayFrac * 1.4);
+        }
+
+        // Q1 Filtering Zone (around q1X): Matrix interferents get ejected into rods!
+        if (p.type === 'matrix' && px >= q1X - 24) {
+          if (isMrm) {
+            // Unstable trajectory in Q1 -> hits rod and disappears
+            const ejectFrac = Math.min(1, (px - (q1X - 24)) / 32);
+            py += p.rejectY * ejectFrac;
+            if (ejectFrac >= 1) {
+              state.ions.splice(i, 1);
+              continue;
+            }
+          }
+        }
+
+        // q2 Collision Cell (around q2X): Target precursor fragments into Quantifier (emerald) & Qualifier (amber)
+        let drawColor = p.color;
+        let radius = 3.2;
+
+        if (p.type === 'target' && px >= q2X - 15 && isMrm) {
+          if (p.isQuantifier) {
+            drawColor = '#10b981'; // Quantifier product ion passes Q3 cleanly
+            radius = 3.0;
+          } else {
+            drawColor = '#fbbf24'; // Qualifier product ion
+            radius = 2.6;
+            // In Q3, non-selected qualifier trajectory deflects slightly
+            if (px >= q3X - 20) {
+              const q3Deflect = Math.min(1, (px - (q3X - 20)) / 30);
+              py -= 24 * q3Deflect;
+              if (q3Deflect >= 1) {
+                state.ions.splice(i, 1);
+                continue;
+              }
+            }
+          }
+        }
+
+        if (px >= endX) {
+          state.ions.splice(i, 1);
+          continue;
+        }
+
+        ctx.fillStyle = drawColor;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // --- Top Mini Chart: Retention Time Chromatogram (TIC vs MRM) ---
+    function renderChromatogram() {
+      const w = chromCanvas.clientWidth;
+      const h = chromCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const mat = MATRICES[state.matrixKey];
+      const isMrm = state.mode === 'mrm';
+
+      cCtx.fillStyle = '#070b14';
+      cCtx.fillRect(0, 0, w, h);
+
+      const baseY = h - 20;
+      cCtx.strokeStyle = '#1e293b';
+      cCtx.lineWidth = 1;
+      cCtx.beginPath();
+      cCtx.moveTo(14, baseY);
+      cCtx.lineTo(w - 14, baseY);
+      cCtx.stroke();
+
+      // Retention Time X-Axis Labels (0 to 7 min)
+      cCtx.fillStyle = '#64748b';
+      cCtx.font = '9px JetBrains Mono';
+      cCtx.textAlign = 'center';
+      ['0.0m', '1.8m', '3.5m', '5.2m', '7.0m'].forEach((lbl, idx) => {
+        const x = 24 + (idx / 4) * (w - 48);
+        cCtx.fillText(lbl, x, h - 5);
+      });
+
+      const maxPeakH = baseY - 18;
+      cCtx.beginPath();
+      cCtx.strokeStyle = mat.isFault ? '#f43f5e' : (isMrm ? '#10b981' : '#f59e0b');
+      cCtx.lineWidth = 1.8;
+
+      for (let px = 16; px <= w - 16; px += 2) {
+        const t = (px - 24) / (w - 48);
+        // In Scan Mode, wastewater matrix produces noisy elevated baseline humps!
+        let matrixNoise = 0;
+        if (!isMrm) {
+          matrixNoise = mat.matrixNoiseLevel * (
+            14 * Math.exp(-Math.pow((t - 0.14) / 0.08, 2)) +
+            18 * Math.exp(-Math.pow((t - 0.48) / 0.18, 2)) +
+            Math.abs(Math.sin(t * 45 + state.time * 5)) * 6 + 4
+          );
+        } else {
+          matrixNoise = Math.abs(Math.sin(t * 60 + state.time * 4)) * 0.8;
+        }
+
+        let signal = matrixNoise;
+        mat.analytes.forEach((a, idx) => {
+          const dist = t - a.rtNorm;
+          const amp = (idx === state.selectedAnalyteIdx ? 1.0 : 0.72) * maxPeakH * mat.signalMultiplier;
+          const width = mat.isFault ? 0.045 : 0.022; // Broad tailing peaks in fault mode
+          signal += amp * Math.exp(-(dist * dist) / (2 * width * width));
+        });
+
+        const py = baseY - Math.min(maxPeakH, signal);
+        if (px === 16) cCtx.moveTo(px, py);
+        else cCtx.lineTo(px, py);
+      }
+      cCtx.stroke();
+
+      // Label peaks
+      mat.analytes.forEach((a, idx) => {
+        const x = 24 + a.rtNorm * (w - 48);
+        const amp = (idx === state.selectedAnalyteIdx ? 1.0 : 0.72) * maxPeakH * mat.signalMultiplier;
+        const peakY = baseY - amp;
+        cCtx.fillStyle = idx === state.selectedAnalyteIdx ? '#ffffff' : a.color;
+        cCtx.font = 'bold 9px Inter';
+        cCtx.textAlign = 'center';
+        cCtx.fillText(a.name.split(' ')[0], x, Math.max(11, peakY - 4));
+      });
+    }
+
+    // --- Bottom Mini Chart: MS/MS Product Ion Mass Spectrum ---
+    function renderMassSpectrum() {
+      const w = msCanvas.clientWidth;
+      const h = msCanvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      const mat = MATRICES[state.matrixKey];
+      const analyte = mat.analytes[state.selectedAnalyteIdx];
+      const isMrm = state.mode === 'mrm';
+
+      mCtx.fillStyle = '#070b14';
+      mCtx.fillRect(0, 0, w, h);
+
+      const baseY = h - 20;
+      mCtx.strokeStyle = '#1e293b';
+      mCtx.lineWidth = 1;
+      mCtx.beginPath();
+      mCtx.moveTo(14, baseY);
+      mCtx.lineTo(w - 14, baseY);
+      mCtx.stroke();
+
+      // Spectrum Title Overlay
+      mCtx.fillStyle = '#94a3b8';
+      mCtx.font = '600 9px JetBrains Mono';
+      mCtx.textAlign = 'left';
+      mCtx.fillText(
+        isMrm
+          ? `MS/MS Product Spectrum: ${analyte.name.split(' ')[0]} (Precursor m/z ${analyte.q1.toFixed(1)})`
+          : `Q1 Full Scan Spectrum @ RT ${analyte.rt.toFixed(2)} min`,
+        16, 13
+      );
+
+      // Draw stick mass peaks (m/z 50 to 550)
+      const sticks = [];
+      if (isMrm) {
+        // Residual precursor + Quantifier + Qualifier product ions
+        sticks.push({ mz: analyte.q1, rel: 0.22, color: '#38bdf8', label: `${analyte.q1.toFixed(1)} [M+H]` });
+        sticks.push({ mz: analyte.q3Quant, rel: 1.0 * mat.signalMultiplier, color: '#10b981', label: `${analyte.q3Quant.toFixed(1)} (Quant)` });
+        sticks.push({ mz: analyte.q3Qual, rel: 0.48 * mat.signalMultiplier, color: '#fbbf24', label: `${analyte.q3Qual.toFixed(1)} (Qual)` });
+      } else {
+        // Full Scan shows target precursor + background matrix ions!
+        sticks.push({ mz: analyte.q1, rel: 0.85 * mat.signalMultiplier, color: '#38bdf8', label: `${analyte.q1.toFixed(1)} Target` });
+        if (mat.matrixNoiseLevel > 0.2) {
+          sticks.push({ mz: 149.0, rel: 0.92, color: '#f43f5e', label: '149.0 Matrix' });
+          sticks.push({ mz: 279.1, rel: 0.68, color: '#f43f5e', label: '279.1 Matrix' });
+          sticks.push({ mz: 391.3, rel: 0.54, color: '#f43f5e', label: '391.3 Matrix' });
+        }
+      }
+
+      const maxH = baseY - 24;
+      sticks.forEach(s => {
+        const x = 32 + ((s.mz - 50) / 500) * (w - 64);
+        const topY = baseY - Math.max(4, s.rel * maxH);
+
+        mCtx.strokeStyle = s.color;
+        mCtx.lineWidth = 3;
+        mCtx.beginPath();
+        mCtx.moveTo(x, baseY);
+        mCtx.lineTo(x, topY);
+        mCtx.stroke();
+
+        mCtx.fillStyle = s.color;
+        mCtx.font = 'bold 8px JetBrains Mono';
+        mCtx.textAlign = 'center';
+        mCtx.fillText(s.label, x, Math.max(22, topY - 4));
+      });
+
+      // m/z axis ticks
+      mCtx.fillStyle = '#64748b';
+      mCtx.font = '8px JetBrains Mono';
+      mCtx.textAlign = 'center';
+      [50, 175, 300, 425, 550].forEach(mz => {
+        const x = 32 + ((mz - 50) / 500) * (w - 64);
+        mCtx.fillText(`m/z ${mz}`, x, h - 5);
+      });
+    }
+
+    // --- Main Animation Loop ---
+    let lastTs = 0;
+    function animate(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      renderLCMSSchematic(dt);
+      renderChromatogram();
+      renderMassSpectrum();
+
+      requestAnimationFrame(animate);
+    }
+
+    // --- Event Listeners ---
+    modeScanBtn.addEventListener('click', () => setMode('scan'));
+    modeMrmBtn.addEventListener('click', () => setMode('mrm'));
+
+    matrixSelect.addEventListener('change', (e) => {
+      state.matrixKey = e.target.value;
+      state.selectedAnalyteIdx = 1;
+      updateTelemetryAndTable();
+      triggerSampleInjection();
+    });
+
+    fixFaultBtn.addEventListener('click', () => {
+      state.matrixKey = 'wastewater';
+      matrixSelect.value = 'wastewater';
+      updateTelemetryAndTable();
+      triggerSampleInjection();
+    });
+
+    injectBtn.addEventListener('click', triggerSampleInjection);
+
+    playToggleBtn.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Pause';
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        playBtnText.textContent = 'Resume';
+      }
+    });
+
+    prevStageBtn.addEventListener('click', () => selectStage(state.activeStage - 1));
+    nextStageBtn.addEventListener('click', () => selectStage(state.activeStage + 1));
+
+    tabPhysics.addEventListener('click', () => setTab('physics'));
+    tabOperator.addEventListener('click', () => setTab('operator'));
+
+    lcmsCanvas.addEventListener('click', (e) => {
+      const rect = lcmsCanvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+      for (const box of state.hitboxes) {
+        if (clickX >= box.x && clickX <= box.x + box.w && clickY >= box.y && clickY <= box.y + box.h) {
+          selectStage(box.stage);
+          break;
+        }
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // --- Bootstrap ---
+    window.onload = function () {
+      resizeCanvases();
+      selectStage(0);
+      updateTelemetryAndTable();
+      triggerSampleInjection();
+      requestAnimationFrame(animate);
+    };
+  </script>
+
+</body></html>
